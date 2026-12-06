@@ -2804,3 +2804,128 @@ footer>p {
 [data-theme="dark"] .breadcrumb a:hover {
     color: #ffffff;
 }
+
+/* =========================================
+   SEO İÇERİK BİLEŞENLERİ (TABLO, LİSTE, SSS, FORMÜL)
+   ========================================= */
+.seo-table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.seo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    text-align: left;
+    background: var(--white);
+}
+
+.seo-table th,
+.seo-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+.seo-table thead th {
+    background: var(--navy);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.seo-table tbody tr:nth-child(even) {
+    background: var(--light-bg);
+}
+
+.seo-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.seo-list {
+    list-style: disc;
+    padding-left: 22px;
+    margin: 15px 0 22px;
+}
+
+.seo-list li {
+    margin-bottom: 10px;
+    line-height: 1.65;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.faq-item {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 14px 18px;
+}
+
+.faq-item summary {
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.faq-item p {
+    margin-top: 10px;
+    margin-bottom: 0;
+    line-height: 1.65;
+    color: var(--dark-text);
+}
+
+.formula-box {
+    background: rgba(0, 184, 148, 0.08);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.formula-box code {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+[data-theme="dark"] .seo-table {
+    background: #161b22;
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .seo-table thead th {
+    background: #1a2f5a;
+}
+
+[data-theme="dark"] .seo-table tbody tr:nth-child(even) {
+    background: var(--light-bg);
+}
+
+[data-theme="dark"] .faq-item {
+    background: var(--light-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .faq-item summary {
+    color: #58a6ff;
+}
+
+[data-theme="dark"] .formula-box {
+    background: rgba(0, 212, 163, 0.1);
+}
+
+[data-theme="dark"] .formula-box code {
+    color: var(--green);
+}
