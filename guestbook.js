@@ -5,15 +5,18 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (!messagesContainer || !visitorForm || !formStatus) return;
 
-    // SİZİN GÜNCEL V3 URL'NİZ
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbzP_JxRe-BuPqEsPQMxVm9fHHs40q1GDoEj_uNYs_DBw56XF2BQlBqAwC1BgfcRfAvw/exec';
+    // Güncel Apps Script Web App URL'si
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwzE6Vp4g_cxHu80sJFc2drqHsyu2-RAsPhLw1wn1zNhvbBU8hxpmVY3iiIfuHm0feFAQ/exec';
 
     const loadMessages = () => {
         messagesContainer.innerHTML = `<h2 style="color: var(--navy); margin-bottom: 30px;">Paylaşılan Mesajlar</h2>
                                        <p style="color: var(--medium-gray);">Mesajlar yükleniyor...</p>`;
 
         fetch(scriptURL)
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.json();
+            })
             .then(data => {
                 // Başlık hariç temizle
                 messagesContainer.innerHTML = `<h2 style="color: var(--navy); margin-bottom: 30px;">Paylaşılan Mesajlar</h2>`;
@@ -22,18 +25,28 @@ document.addEventListener('DOMContentLoaded', () => {
                     data.reverse().forEach(item => {
                         const messageCard = document.createElement('div');
                         messageCard.className = 'message-card';
-                        
+
                         const date = new Date(item.tarih).toLocaleDateString('tr-TR', {
                             year: 'numeric', month: 'long', day: 'numeric'
                         });
 
-                        messageCard.innerHTML = `
-                            <div class="message-header">
-                                <strong>${item.isim}</strong>
-                                <span>${date}</span>
-                            </div>
-                            <p>${item.mesaj}</p>
-                        `;
+                        const header = document.createElement('div');
+                        header.className = 'message-header';
+
+                        const authorEl = document.createElement('strong');
+                        authorEl.textContent = item.isim || '';
+
+                        const dateEl = document.createElement('span');
+                        dateEl.textContent = date;
+
+                        header.appendChild(authorEl);
+                        header.appendChild(dateEl);
+
+                        const bodyEl = document.createElement('p');
+                        bodyEl.textContent = item.mesaj || '';
+
+                        messageCard.appendChild(header);
+                        messageCard.appendChild(bodyEl);
                         messagesContainer.appendChild(messageCard);
                     });
                 } else {
@@ -42,7 +55,8 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .catch(error => {
                 console.error('Hata:', error);
-                messagesContainer.innerHTML += '<p style="color: red;">Mesajlar şu an yüklenemiyor.</p>';
+                messagesContainer.innerHTML = `<h2 style="color: var(--navy); margin-bottom: 30px;">Paylaşılan Mesajlar</h2>
+                                               <p style="color: red;">Mesajlar şu an yüklenemiyor.</p>`;
             });
     };
 
