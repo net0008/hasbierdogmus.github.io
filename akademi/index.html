@@ -232,10 +232,10 @@
             max-width: 920px;
         }
 
-        /* ADIM SEKMELERİ (5 ADIM) */
+        /* ADIM SEKMELERİ */
         .step-nav {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(var(--step-cols, 5), 1fr);
             gap: 10px;
         }
 
@@ -399,6 +399,16 @@
 
         .data-table tr:last-child td {
             border-bottom: none;
+        }
+
+        .data-table a {
+            color: var(--navy);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .data-table a:hover {
+            color: var(--green);
         }
 
         /* SARI MARKER KALEM (FOSFORLU VURGU) EFEKTİ */
@@ -788,6 +798,9 @@
                 <i class="fas fa-folder-open" style="color: var(--green);"></i> Destekleyici Ders Materyalleri ve Çalışmalar:
             </strong>
             <div class="portfolio-links">
+                <a class="portfolio-pill" href="https://ogmmateryal.eba.gov.tr/cbs/" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-map-marked-alt"></i> OGM Materyal CBS
+                </a>
                 <a class="portfolio-pill" href="../module-rainfall.html" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-cloud-rain"></i> Oluşumuna Göre Yağışlar (MEB OGM 1.'si)
                 </a>
@@ -1016,24 +1029,75 @@
                 steps: [
                     {
                         num: '1. Adım',
-                        name: 'Pedagojik Gerekçe',
-                        icon: 'fa-bullseye',
+                        name: 'CBS nedir?',
+                        icon: 'fa-question-circle',
                         html: `
-                            <div class="grid-2">
+                            <div class="grid-2" style="margin-bottom: 18px;">
                                 <div class="card-box accent">
-                                    <h3><i class="fas fa-layer-group"></i> Coğrafya Öğretiminde CBS'nin Rolü</h3>
-                                    <ul>
-                                        <li><strong>Sorgulanabilir Veri:</strong> Öğrenci haritayı yalnızca ezberlenen statik bir görsel olarak değil, katmanları açılıp kapanabilen ve analiz edilebilen bir veri seti olarak kullanır.</li>
-                                        <li><strong>Maarif Modeli Becerileri:</strong> <em>SBAB10.1</em> Harita Okuma, <em>SBAB10.2</em> Harita Üzerinde Analiz ve Çıkarım Yapma, <em>OB2</em> Dijital ve <em>OB4</em> Görsel Okuryazarlık.</li>
-                                        <li><strong>Yerel Bağlam:</strong> Öğrencinin yaşadığı çevre (Bergama Havzası) üzerinde sel, NDVI ve zemin analizi yapması öğrenmeyi somutlaştırır.</li>
-                                    </ul>
+                                    <h3><i class="fas fa-map-marked-alt"></i> Kısaca CBS (Coğrafi Bilgi Sistemleri) Nedir?</h3>
+                                    <p><strong>CBS</strong>, haritayı sadece kâğıt üzerindeki sabit bir çizim olmaktan çıkarıp, üzerine katman katman bilgi eklenebilen ve soru sorulabilen <strong>akıllı dijital harita sistemi</strong>dir.</p>
+                                    <p>Günlük hayatta telefonumuzdan en yakın hastaneyi veya trafik yoğunluğunu görmek, bir afet anında toplanma alanına giden en güvenli yolu bulmak ya da yeni bir okulun nereye yapılacağına karar vermek birer CBS uygulamasıdır.</p>
                                 </div>
                                 <div class="card-box">
-                                    <h3><i class="fas fa-tools"></i> Kullanılan İki Tamamlayıcı Yapı</h3>
+                                    <h3><i class="fas fa-layer-group"></i> Nasıl Çalışır ve Eğitimde Neden Kullanılır?</h3>
                                     <ul>
-                                        <li><strong>1. MSA CBS Laboratuvarı (Web CBS):</strong> Kurulum gerektirmeden tarayıcı üzerinden katman yönetimi ve temel mekânsal analizlerin yapılabildiği eğitim ortamı.</li>
-                                        <li><strong>2. GEE ve Sentinel-2 Modülleri:</strong> Bulut tabanlı uydu verileriyle üretilen Bergama Sel Riski, NDVI Bitki Sağlığı ve Zemin Stabilite karşılaştırma haritaları.</li>
+                                        <li><strong>Katman Mantığı:</strong> Yollar, akarsular, fay hatları, nüfus ve binalar ayrı birer şeffaf sayfa gibi üst üste konur.</li>
+                                        <li><strong>Sorgulama Gücü:</strong> Öğrenci yalnızca "Nerededir?" sorusunu değil, <em>"Neden oradadır ve risk altında mıdır?"</em> sorusunu harita üzerinde kanıtla yanıtlar.</li>
+                                        <li><strong>Erişilebilirlik:</strong> Web tabanlı CBS araçları sayesinde okullarda ek kurulum veya yüksek bütçe gerekmeden sınıf içinde uygulanabilir.</li>
                                     </ul>
+                                </div>
+                            </div>
+                            <div class="card-box">
+                                <h3><i class="fas fa-balance-scale"></i> Piyasadaki CBS Yazılımları ve Eğitim Platformları Karşılaştırması</h3>
+                                <div class="table-scroll">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Yazılım / Platform</th>
+                                                <th>Tür &amp; Erişim</th>
+                                                <th>Lisans / Yaklaşık Maliyet</th>
+                                                <th>Okul ve Ders Kullanımına Uygunluk</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><a href="https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview" target="_blank" rel="noopener noreferrer">ArcGIS Pro (Esri)</a></td>
+                                                <td>Ticari Masaüstü / Bulut</td>
+                                                <td>Ticari: $700 – $4.200 / yıl<br><em>(Öğrenci/Kişisel: $100 / yıl)</em></td>
+                                                <td>Çok güçlü profesyonel analiz; ancak maliyet ve kurulum nedeniyle lise sınıflarında yaygın kullanımı zordur.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><a href="https://www.precisely.com/product/precisely-mapinfo/mapinfo-pro" target="_blank" rel="noopener noreferrer">MapInfo Pro (Precisely)</a></td>
+                                                <td>Ticari Masaüstü</td>
+                                                <td>Yıllık abonelik / teklif<br><em>(Yurt dışı başlangıç ~$600–$800 / yıl)</em></td>
+                                                <td>Kurumsal haritalama ve iş zekâsı odaklıdır; lise sınıf içi kullanımı için lisans maliyeti yüksektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><a href="https://www.netcad.com/cozumler/netcad-gis" target="_blank" rel="noopener noreferrer">Netcad GIS</a></td>
+                                                <td>Ticari Masaüstü (Yerli)</td>
+                                                <td>Kurumsal teklif / kiralama veya kalıcı lisans <em>(modüle göre değişir)</em></td>
+                                                <td>Türkiye'de harita, imar ve belediye mühendisliğinde standarttır; mesleki teknik/kurumsal kullanım odaklıdır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><a href="https://qgis.org/" target="_blank" rel="noopener noreferrer">QGIS</a></td>
+                                                <td>Açık Kaynak Masaüstü</td>
+                                                <td><strong>Ücretsiz</strong> (Açık Kaynak)</td>
+                                                <td>Lisans maliyeti yoktur; ancak her okul bilgisayarına kurulum ve öğretmen için teknik arayüz hâkimiyeti gerektirir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><a href="https://ogmmateryal.eba.gov.tr/cbs/" target="_blank" rel="noopener noreferrer">OGM Materyal CBS</a></td>
+                                                <td>Web Tabanlı (MEB)</td>
+                                                <td><strong>Ücretsiz</strong> (Kurulumsuz)</td>
+                                                <td>MEB resmî coğrafya ders kazanımları için hazırlanmıştır; etkileşimli tahtada doğrudan tarayıcıdan açılır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><a href="https://modernsoruatlasi.com.tr/cbs-laboratuvari" target="_blank" rel="noopener noreferrer">MSA CBS Laboratuvarı</a></td>
+                                                <td>Web Tabanlı (Maarif Modeli)</td>
+                                                <td><strong>Ücretsiz</strong> (Kurulumsuz)</td>
+                                                <td>Katman yönetimi (TOC), Tampon (Buffer), Kesişim ve Koroplet analizlerini sade arayüzle Pardus tahtada doğrudan sunar.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         `
@@ -1120,30 +1184,6 @@
                     },
                     {
                         num: '4. Adım',
-                        name: 'MEB Ekosistemi',
-                        icon: 'fa-school',
-                        html: `
-                            <div class="grid-2">
-                                <div class="card-box accent">
-                                    <h3><i class="fas fa-network-wired"></i> MEBİ · EBA · ÖBA Entegrasyonu</h3>
-                                    <ul>
-                                        <li><strong>EBA ve Ders Kitapları:</strong> Ders kitaplarındaki harita okuma, nüfus ve afet kazanımlarının etkileşimli Web CBS katmanlarıyla desteklenmesi.</li>
-                                        <li><strong>MEBİ:</strong> Konu anlatımı sonrası öğrencilerin uzaktan algılama ve harita yorumlama sorularıyla bireysel pekiştirme yapması.</li>
-                                        <li><strong>ÖBA:</strong> Coğrafya öğretmenlerinin masaüstü kurulumu gerektirmeden Web CBS materyallerini derslerinde kullanabilmesi.</li>
-                                    </ul>
-                                </div>
-                                <div class="card-box">
-                                    <h3><i class="fab fa-linux"></i> Pardus ETAP 23 ve Çevrimdışı Kullanım</h3>
-                                    <ul>
-                                        <li><strong>Kurulumsuz Çalışma:</strong> Okul BT sınıflarında ve etkileşimli tahtalarda yalnızca tarayıcı üzerinden çalışır; ek yazılım veya lisans gerektirmez.</li>
-                                        <li><strong>Statik HTML5 Modüller:</strong> Bergama Sel, NDVI ve Zemin modülleri çevrimdışı ortamlarda da etkileşimli sürgüleriyle çalışmaya devam eder.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        `
-                    },
-                    {
-                        num: '5. Adım',
                         name: 'Ölçme & Mekânsal Çıkarım',
                         icon: 'fa-check-double',
                         html: `
@@ -1633,7 +1673,9 @@
                 </div>
             `;
 
-            document.getElementById('stepNav').innerHTML = topic.steps.map((st, idx) => `
+            const stepNavEl = document.getElementById('stepNav');
+            stepNavEl.style.setProperty('--step-cols', topic.steps.length);
+            stepNavEl.innerHTML = topic.steps.map((st, idx) => `
                 <button type="button" class="step-tab ${idx === currentStep ? 'active' : ''}" data-step="${idx}">
                     <span class="step-num">${st.num}</span>
                     <span class="step-name">${st.name}</span>
