@@ -411,6 +411,62 @@
             color: var(--green);
         }
 
+        /* PLATFORM KARŞILAŞTIRMA KARTLARI */
+        .compare-subcard {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+
+        .compare-subcard.highlight {
+            border-top: 3px solid var(--green);
+        }
+
+        .compare-subcard.official {
+            border-top: 3px solid #1e3c72;
+        }
+
+        [data-theme="dark"] .compare-subcard.official {
+            border-top-color: #58a6ff;
+        }
+
+        .compare-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            margin: 10px 0 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .compare-label.pro {
+            color: #059669;
+        }
+
+        [data-theme="dark"] .compare-label.pro {
+            color: #34d399;
+        }
+
+        .compare-label.con {
+            color: #b45309;
+        }
+
+        [data-theme="dark"] .compare-label.con {
+            color: #fbbf24;
+        }
+
+        .compare-note {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: var(--green-soft);
+            border-left: 4px solid var(--green);
+            font-size: 0.92rem;
+        }
+
         /* SARI MARKER KALEM (FOSFORLU VURGU) EFEKTİ */
         .marker-hl {
             background: linear-gradient(104deg, rgba(255, 240, 60, 0) 0.8%, rgba(255, 235, 59, 0.88) 2.2%, rgba(255, 235, 59, 0.68) 6%, rgba(255, 235, 59, 0.82) 93%, rgba(255, 235, 59, 0.48) 96.5%, rgba(255, 240, 60, 0) 98.5%);
@@ -1098,6 +1154,50 @@
                                             </tr>
                                         </tbody>
                                     </table>
+                                </div>
+                            </div>
+                            <div class="card-box" style="margin-top: 18px;">
+                                <h3><i class="fas fa-columns"></i> OGM Materyal CBS ve MSA CBS Laboratuvarı: Güçlü ve Zayıf Yönler</h3>
+                                <div class="grid-2" style="margin-top: 12px;">
+                                    <div class="compare-subcard official">
+                                        <h3>
+                                            <i class="fas fa-landmark"></i>
+                                            <a href="https://ogmmateryal.eba.gov.tr/cbs/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">OGM Materyal CBS</a>
+                                        </h3>
+                                        <div class="compare-label pro"><i class="fas fa-check-circle"></i> Güçlü Yönler</div>
+                                        <ul>
+                                            <li><strong>Resmî MEB Güvencesi ve HGM Altlıkları:</strong> Millî Eğitim Bakanlığı tarafından geliştirilmiştir; Harita Genel Müdürlüğü (HGM) resmî altlık haritalarını ve müfredat katmanlarını sunar.</li>
+                                            <li><strong>Hikâye Haritaları ve Görselleştirme:</strong> Hikâye Haritası (Story Maps), ısı haritası, nokta kümeleme, mesafe–alan ölçümü ve kendi nokta/poligon/daire verisini ekleme araçlarına sahiptir.</li>
+                                            <li><strong>MEBBİS / EBA Entegrasyonu:</strong> Öğretmen ve öğrenciler çalışmalarını hesaplarına kaydedebilir; platform içi kullanım videoları ve mobil erişim desteği bulunur.</li>
+                                        </ul>
+                                        <div class="compare-label con"><i class="fas fa-exclamation-circle"></i> Zayıf Yönler / Sınırlılıklar</div>
+                                        <ul>
+                                            <li><strong>Oturum Açma Gereksinimi:</strong> Özel materyal oluşturma ve kaydetme işlemleri MEBBİS/EBA girişi gerektirdiğinden ders içinde hızlı gösterimlerde zaman alabilir.</li>
+                                            <li><strong>Mekânsal Analiz Sınırı:</strong> Görselleştirme ve harita anlatımı güçlüdür; ancak Tampon (Buffer), Kesişim (Intersect) ve anlık Koroplet üretimi gibi doğrudan vektör analiz araçları sınırlıdır.</li>
+                                            <li><strong>Kurumsal Oturum Bağımlılığı:</strong> EBA/MEBBİS yoğunluğu veya okul internet erişim sorunlarından doğrudan etkilenebilir.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="compare-subcard highlight">
+                                        <h3>
+                                            <i class="fas fa-globe"></i>
+                                            <a href="https://modernsoruatlasi.com.tr/cbs-laboratuvari" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">MSA CBS Laboratuvarı</a>
+                                        </h3>
+                                        <div class="compare-label pro"><i class="fas fa-check-circle"></i> Güçlü Yönler</div>
+                                        <ul>
+                                            <li><strong>Girişsiz ve Kurulumsuz Anında Kullanım:</strong> Hesap açmadan Pardus ETAP 23 tahtada tek tıkla açılır; ders akışını bölmeden doğrudan uygulamaya geçilir.</li>
+                                            <li><strong>Doğrudan Vektör Analiz Araçları:</strong> Katman yönetimi (TOC), Tampon (Buffer), Kesişim (Intersect) ve Koroplet harita motorunu öğrencinin kolay kavrayacağı sade bir arayüzde toplar.</li>
+                                            <li><strong>Maarif Modeli ve Yerel Senaryo Uyumu:</strong> Afet riski, yer seçimi ve arazi dağılışı gibi coğrafya öğrenme çıktıları için sınıf içi uygulamaya özel tasarlanmıştır.</li>
+                                        </ul>
+                                        <div class="compare-label con"><i class="fas fa-exclamation-circle"></i> Zayıf Yönler / Sınırlılıklar</div>
+                                        <ul>
+                                            <li><strong>Kurumsal Ekosistem Eksikliği:</strong> Bağımsız bir eğitim girişimi olduğu için MEBBİS–EBA tek oturum açma, merkezi öğrenci ödev takibi veya kurumsal bulut arşivi sunmaz.</li>
+                                            <li><strong>Altlık ve Anlatım Modülü Sınırı:</strong> OGM CBS'deki resmî HGM altlık paketi veya çok sayfalı Hikâye Haritası (Story Maps) aracı bulunmaz.</li>
+                                            <li><strong>Kapsam ve Sürdürülebilirlik:</strong> Geniş kurumsal veri tabanları yerine ders içi temel analizlere odaklanır; bakım ve güncelleme bireysel geliştirici sorumluluğundadır.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="compare-note">
+                                    <strong>Sınıfta Birlikte Kullanım:</strong> İki platform birbirinin yerine değil tamamlayıcısı olarak düşünülmelidir. Resmî HGM altlıkları, Hikâye Haritaları ve EBA bağlantılı öğrenci çalışmalarında <strong>OGM Materyal CBS</strong>; etkileşimli tahtada giriş yapmadan hızlı <strong>Tampon, Kesişim ve Koroplet</strong> analizlerinde ise <strong>MSA CBS Laboratuvarı</strong> pratik bir çözüm sunar.
                                 </div>
                             </div>
                         `
