@@ -454,11 +454,16 @@
         .demo-frame-wrap {
             position: relative;
             width: 100%;
-            height: 540px;
+            height: 620px;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid var(--border);
             background: #ffffff;
+        }
+
+        .demo-frame-wrap.pdf-tall {
+            height: 82vh;
+            min-height: 780px;
         }
 
         .demo-frame-wrap iframe {
@@ -798,7 +803,10 @@
                     <i class="fas fa-gamepad"></i> İzohips Operasyonu (MSA)
                 </a>
                 <a class="portfolio-pill" href="../module-rainfall.html" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-trophy"></i> MEB OGM 1.'liği (2019)
+                    <i class="fas fa-cloud-rain"></i> Oluşumuna Göre Yağışlar (MEB OGM 1.'si)
+                </a>
+                <a class="portfolio-pill" href="../module-winds.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-wind"></i> Sürekli Rüzgarlar (HTML5 Modül)
                 </a>
                 <a class="portfolio-pill" href="../module-5e.html" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-medal"></i> En İyi 5E İçerik (2016)
@@ -931,6 +939,7 @@
                             {
                                 label: '5-E Ders Planı (PDF)',
                                 icon: 'fa-file-pdf',
+                                tall: true,
                                 url: '../assets/5-E-ders-plani-Afet-ve-Surdurulebilirlik.pdf#toolbar=0',
                                 ext: '../assets/5-E-ders-plani-Afet-ve-Surdurulebilirlik.pdf'
                             },
@@ -945,18 +954,6 @@
                                 icon: 'fa-map-marked-alt',
                                 url: 'https://umap.openstreetmap.fr/tr/map/bergama-izohips-haritas-20m_1386165?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled#13/39.114279/27.179832',
                                 ext: '../project-5e-lesson-plan.html'
-                            },
-                            {
-                                label: 'Oluşumuna Göre Yağışlar (MEB OGM 1.\'si)',
-                                icon: 'fa-cloud-rain',
-                                url: 'https://net0008.github.io/olusumuna_gore_yagislar/',
-                                ext: '../module-rainfall.html'
-                            },
-                            {
-                                label: 'Sürekli Rüzgarlar (HTML5 Modül)',
-                                icon: 'fa-wind',
-                                url: '../projeler/Surekli_Ruzgarlar/index.html',
-                                ext: '../module-winds.html'
                             }
                         ]
                     },
@@ -1685,7 +1682,7 @@
                     `;
                 } else {
                     stageContent = `
-                        <div class="demo-frame-wrap">
+                        <div class="demo-frame-wrap ${activeDemo.tall ? 'pdf-tall' : ''}">
                             <iframe src="${activeDemo.url}" title="${activeDemo.label}" allowfullscreen></iframe>
                         </div>
                     `;
