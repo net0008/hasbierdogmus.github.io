@@ -929,6 +929,12 @@
                         note: 'İlk sekmede hazırladığınız gerçek Hastane İzohips Haritası ile Farklılaştırılmış Çalışma Kâğıdını büyütüp (tıklayarak) gösterin; ardından canlı uMap veya ödüllü Yağışlar modülünü açın.',
                         demos: [
                             {
+                                label: '5-E Ders Planı (PDF)',
+                                icon: 'fa-file-pdf',
+                                url: '../assets/5-E-ders-plani-Afet-ve-Surdurulebilirlik.pdf#toolbar=0',
+                                ext: '../assets/5-E-ders-plani-Afet-ve-Surdurulebilirlik.pdf'
+                            },
+                            {
                                 label: 'Hastane Görevi & Farklılaştırma (Görseller)',
                                 icon: 'fa-hospital',
                                 type: 'gallery-topic1',
@@ -1297,6 +1303,14 @@
                                                 <td>10 saha görevi + KML/online izohips haritasında yer şekli bulma</td>
                                             </tr>
                                             <tr>
+                                                <td><strong>Kaçış Odası Oyunları (MSA)</strong></td>
+                                                <td>Şifre, ipucu ve coğrafi bulmacalarla zamana karşı çıkış senaryoları</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Oyunla Öğreniyorum (9-12)</strong></td>
+                                                <td>Maarif Modeli tüm sınıf düzeylerine uygun vaka analizi ve harita oyunları</td>
+                                            </tr>
+                                            <tr>
                                                 <td><strong>Karargâh Paneli (Firebase)</strong></td>
                                                 <td>Öğretmenin öğrenci ilerleyişini ve hata yaptığı soruları anlık izlemesi</td>
                                             </tr>
@@ -1322,10 +1336,12 @@
                         note: 'Burada "İzohips Operasyonunu Canlı Başlat" butonuyla Modern Soru Atlası\'ndaki oyunu yeni sekmede açın; ayrıca Karargâh Öğretmen Panelini ve alttaki ekran görüntülerini komisyona gösterin.',
                         demos: [
                             {
-                                label: 'İzohips Operasyonu & Karargâh (Canlı Başlat)',
+                                label: 'Oyunlaştırma Platformu (MSA + Karargâh)',
                                 icon: 'fa-gamepad',
                                 type: 'launch-game',
                                 url: 'https://modernsoruatlasi.com.tr/student-workshop/oyun-ile-ogreniyorum/9/izohips-operasyonu',
+                                kacisUrl: 'https://modernsoruatlasi.com.tr/student-workshop/kacis-odasi',
+                                oyunlarUrl: 'https://modernsoruatlasi.com.tr/student-workshop/oyun-ile-ogreniyorum',
                                 karargah: 'https://egitseloyun.vercel.app/karargah.html',
                                 ext: '../project-egitsel-oyun.html'
                             },
@@ -1606,15 +1622,44 @@
                         <div class="launch-card">
                             <div class="launch-header">
                                 <div>
-                                    <h3 style="color:var(--navy); font-size:1.2rem; margin-bottom:6px;"><i class="fas fa-gamepad"></i> Oyunla Öğreniyorum: 9. Sınıf İzohips Operasyonu</h3>
-                                    <p style="font-size:0.94rem;">Mekânın Aynası Haritalar ünitesi için geliştirilen 10 görevli siber-coğrafya simülasyonu ve canlı öğretmen Karargâh takip paneli.</p>
+                                    <h3 style="color:var(--navy); font-size:1.2rem; margin-bottom:6px;"><i class="fas fa-gamepad"></i> Modern Soru Atlası — Oyunlaştırma &amp; Dijital Kaçış Odası Ekosistemi</h3>
+                                    <p style="font-size:0.94rem;">Türkiye Yüzyılı Maarif Modeli coğrafya müfredatına uyumlu; <strong>İzohips Operasyonu</strong>, <strong>Dijital Kaçış Odaları</strong>, <strong>9–12. Sınıf Oyunları</strong> ve canlı <strong>Karargâh Paneli</strong>.</p>
                                 </div>
                                 <div style="display:flex; flex-wrap:wrap; gap:10px;">
                                     <a class="launch-btn" href="${activeDemo.url}" target="_blank" rel="noopener noreferrer">
-                                        <i class="fas fa-play"></i> Oyunu Canlı Başlat (MSA)
+                                        <i class="fas fa-play"></i> İzohips Operasyonu
                                     </a>
                                     <a class="launch-btn secondary" href="${activeDemo.karargah}" target="_blank" rel="noopener noreferrer">
-                                        <i class="fas fa-satellite-dish"></i> Öğretmen Karargâh Paneli
+                                        <i class="fas fa-satellite-dish"></i> Karargâh Paneli
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="grid-3">
+                                <div class="card-box" style="background:var(--surface); display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                                    <div>
+                                        <h3><i class="fas fa-map-signs"></i> İzohips Operasyonu (9. Sınıf)</h3>
+                                        <p>2. Ünite <em>Mekânın Aynası Haritalar</em> için 10 saha görevli harita oyunu ve canlı öğretmen takibi.</p>
+                                    </div>
+                                    <a class="open-ext" style="margin-left:0; justify-content:center;" href="${activeDemo.url}" target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-external-link-alt"></i> Oyunu Aç
+                                    </a>
+                                </div>
+                                <div class="card-box" style="background:var(--surface); display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                                    <div>
+                                        <h3><i class="fas fa-door-open"></i> Kaçış Oyunları Kataloğu</h3>
+                                        <p>Öğrencilerin coğrafi ipuçları ve şifreleri çözerek ilerlediği dijital kaçış odası (escape room) senaryoları.</p>
+                                    </div>
+                                    <a class="open-ext" style="margin-left:0; justify-content:center;" href="${activeDemo.kacisUrl}" target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-external-link-alt"></i> Kaçış Odasını Aç
+                                    </a>
+                                </div>
+                                <div class="card-box" style="background:var(--surface); display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                                    <div>
+                                        <h3><i class="fas fa-cubes"></i> Oyunla Öğreniyorum (9–12. Sınıf)</h3>
+                                        <p>9, 10, 11 ve 12. sınıf Maarif Modeli ünitelerine uyumlu tüm interaktif oyunlar, vaka analizleri ve harita görevleri.</p>
+                                    </div>
+                                    <a class="open-ext" style="margin-left:0; justify-content:center;" href="${activeDemo.oyunlarUrl}" target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-external-link-alt"></i> Kataloğu Aç
                                     </a>
                                 </div>
                             </div>
