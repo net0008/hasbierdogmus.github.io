@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Millî Eğitim Akademisi Sözlü Sınav Sunum Kokpiti | Hasbi Erdoğmuş</title>
+    <title>Coğrafya Etkileşimli Ders Sunumları | Hasbi Erdoğmuş</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/png" href="../assets/logo.png">
 
@@ -19,8 +19,6 @@
             --navy-deep: #13284d;
             --green: #00b894;
             --green-soft: rgba(0, 184, 148, 0.12);
-            --amber: #f39c12;
-            --red: #e74c3c;
             --bg: #f4f7fb;
             --surface: #ffffff;
             --surface-alt: #eef3f9;
@@ -50,6 +48,10 @@
             padding: 0;
         }
 
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
             font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: var(--bg);
@@ -58,9 +60,21 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
-        /* ÜST KOKPİT BAR */
+        button,
+        a {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ÜST ÇUBUK */
         .cockpit-bar {
             position: sticky;
             top: 0;
@@ -73,7 +87,7 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
         }
 
         .brand-mini {
@@ -117,7 +131,8 @@
             font-family: inherit;
             font-size: 0.86rem;
             font-weight: 700;
-            padding: 10px 16px;
+            min-height: 44px;
+            padding: 10px 15px;
             border-radius: 10px;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -148,41 +163,21 @@
             gap: 8px;
         }
 
-        .timer-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .timer-pill.warn {
-            border-color: var(--amber);
-            color: var(--amber);
-        }
-
-        .timer-pill.danger {
-            border-color: var(--red);
-            color: var(--red);
-        }
-
         .tool-btn {
             border: 1px solid var(--border);
             background: var(--surface-alt);
             color: var(--text);
-            padding: 8px 11px;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 8px 12px;
             border-radius: 8px;
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.86rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             transition: all 0.2s;
         }
@@ -192,17 +187,11 @@
             color: var(--green);
         }
 
-        .tool-btn.active-toggle {
-            background: var(--green-soft);
-            border-color: var(--green);
-            color: var(--green);
-        }
-
         /* ANA SAHNE */
         .stage-container {
             max-width: 1320px;
             width: 95%;
-            margin: 22px auto 36px;
+            margin: 20px auto 32px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -215,11 +204,6 @@
             padding: 24px 28px;
             border-radius: 16px;
             box-shadow: var(--shadow);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
         }
 
         .topic-hero .badge {
@@ -236,32 +220,22 @@
         }
 
         .topic-hero h1 {
-            font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+            font-size: clamp(1.35rem, 2.3vw, 1.95rem);
             font-weight: 800;
             line-height: 1.25;
         }
 
         .topic-hero p {
-            margin-top: 6px;
-            opacity: 0.9;
-            font-size: 0.95rem;
-            max-width: 820px;
+            margin-top: 8px;
+            opacity: 0.92;
+            font-size: 0.96rem;
+            max-width: 920px;
         }
 
-        .ek1-chip {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            padding: 10px 16px;
-            border-radius: 12px;
-            font-size: 0.82rem;
-            line-height: 1.5;
-            max-width: 320px;
-        }
-
-        /* ADIM SEKMELERİ */
+        /* ADIM SEKMELERİ (5 ADIM) */
         .step-nav {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 10px;
         }
 
@@ -269,7 +243,8 @@
             background: var(--surface);
             border: 1.5px solid var(--border);
             color: var(--text);
-            padding: 12px 10px;
+            min-height: 62px;
+            padding: 12px 14px;
             border-radius: 12px;
             cursor: pointer;
             font-family: inherit;
@@ -277,6 +252,7 @@
             transition: all 0.2s;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             gap: 4px;
         }
 
@@ -298,7 +274,7 @@
         }
 
         .step-tab .step-name {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: var(--navy);
         }
@@ -336,16 +312,6 @@
             gap: 10px;
         }
 
-        .duration-tag {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -378,28 +344,39 @@
             gap: 8px;
         }
 
+        .card-box h4 {
+            font-size: 0.92rem;
+            color: var(--navy);
+            margin: 12px 0 6px;
+        }
+
         .card-box ul {
             padding-left: 18px;
         }
 
         .card-box li {
-            margin-bottom: 8px;
-            font-size: 0.94rem;
+            margin-bottom: 7px;
+            font-size: 0.93rem;
         }
 
         .card-box p {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             margin-bottom: 8px;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
         }
 
         .data-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 12px;
             font-size: 0.9rem;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--border);
         }
 
         .data-table th {
@@ -411,13 +388,17 @@
         }
 
         .data-table td {
-            padding: 11px 14px;
+            padding: 10px 14px;
             border-bottom: 1px solid var(--border);
             vertical-align: top;
         }
 
         .data-table tr:nth-child(even) td {
             background: var(--surface-alt);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
         }
 
         /* CANLI DEMO SEÇİCİ VE SAHNE */
@@ -433,11 +414,12 @@
             border: 1.5px solid var(--border);
             background: var(--surface-alt);
             color: var(--text);
-            padding: 9px 15px;
+            min-height: 44px;
+            padding: 9px 16px;
             border-radius: 10px;
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
@@ -494,10 +476,11 @@
             background: linear-gradient(135deg, #1e3c72, #00b894);
             color: #ffffff;
             text-decoration: none;
-            padding: 13px 22px;
+            min-height: 46px;
+            padding: 12px 22px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             display: inline-flex;
             align-items: center;
             gap: 9px;
@@ -580,10 +563,11 @@
             color: var(--navy);
             font-weight: 700;
             font-size: 0.85rem;
+            min-height: 44px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 8px 12px;
+            padding: 8px 14px;
             border-radius: 8px;
             background: var(--surface-alt);
             border: 1px solid var(--border);
@@ -592,27 +576,6 @@
         .open-ext:hover {
             border-color: var(--green);
             color: var(--green);
-        }
-
-        /* SUNUCU NOTU KUTUSU */
-        .speaker-note {
-            background: rgba(243, 156, 18, 0.1);
-            border: 1px dashed var(--amber);
-            border-radius: 12px;
-            padding: 14px 18px;
-            font-size: 0.88rem;
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-        }
-
-        .speaker-note i {
-            color: var(--amber);
-            margin-top: 3px;
-        }
-
-        body.hide-notes .speaker-note {
-            display: none;
         }
 
         /* ALT GEZİNTİ */
@@ -630,10 +593,11 @@
             border: none;
             background: #1e3c72;
             color: #ffffff;
-            padding: 11px 20px;
+            min-height: 46px;
+            padding: 11px 22px;
             border-radius: 10px;
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -652,7 +616,7 @@
             cursor: not-allowed;
         }
 
-        /* PORTFOLYO ÇEKMECESİ */
+        /* MATERYAL ŞERİDİ */
         .portfolio-strip {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -676,9 +640,10 @@
             color: var(--text);
             background: var(--surface-alt);
             border: 1px solid var(--border);
-            padding: 7px 13px;
+            min-height: 40px;
+            padding: 8px 14px;
             border-radius: 999px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
@@ -695,7 +660,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(8, 13, 25, 0.88);
+            background: rgba(8, 13, 25, 0.9);
             z-index: 9999;
             align-items: center;
             justify-content: center;
@@ -709,13 +674,30 @@
 
         .lightbox img {
             max-width: 95%;
-            max-height: 92vh;
+            max-height: 90vh;
             border-radius: 12px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             background: #ffffff;
         }
 
-        @media (max-width: 1024px) {
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            min-width: 48px;
+            min-height: 48px;
+            padding: 0 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(19, 40, 77, 0.9);
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1100px) {
             .step-nav {
                 grid-template-columns: repeat(3, 1fr);
             }
@@ -732,7 +714,11 @@
                 grid-template-columns: repeat(2, 1fr);
             }
             .demo-frame-wrap {
-                height: 400px;
+                height: 420px;
+            }
+            .demo-frame-wrap.pdf-tall {
+                height: 70vh;
+                min-height: 520px;
             }
         }
     </style>
@@ -745,11 +731,11 @@
             <img src="../assets/logo.png" alt="Hasbi Erdoğmuş Logo">
             <div>
                 <div class="brand-mini-title">HASBİ ERDOĞMUŞ</div>
-                <div class="brand-mini-sub">Millî Eğitim Akademisi · Coğrafya Sözlü Sunum Kokpiti</div>
+                <div class="brand-mini-sub">Coğrafya Dersi Etkileşimli Sunum Platformu</div>
             </div>
         </div>
 
-        <div class="topic-switcher" role="tablist" aria-label="Sözlü Sınav Konuları">
+        <div class="topic-switcher" role="tablist" aria-label="Sunum Başlıkları">
             <button type="button" class="topic-btn active" data-topic="0">
                 <i class="fas fa-layer-group"></i> 1. 5E ve 7E Modeli
             </button>
@@ -759,26 +745,16 @@
             <button type="button" class="topic-btn" data-topic="2">
                 <i class="fas fa-gamepad"></i> 3. Oyunlaştırma &amp; Dijital Tasarım
             </button>
+            <button type="button" class="topic-btn" data-topic="3">
+                <i class="fas fa-university"></i> 4. Coğrafya Temel Eğitim
+            </button>
         </div>
 
         <div class="cockpit-tools">
-            <div class="timer-pill" id="timerBox" title="30 Dakikalık Sözlü Sınav Sayacı">
-                <i class="fas fa-stopwatch"></i>
-                <span id="timerDisplay">30:00</span>
-                <button type="button" class="tool-btn" id="timerToggle" aria-label="Sayacı Başlat/Durdur" style="padding:4px 8px;">
-                    <i class="fas fa-play"></i>
-                </button>
-                <button type="button" class="tool-btn" id="timerReset" aria-label="Sayacı Sıfırla" style="padding:4px 8px;">
-                    <i class="fas fa-undo"></i>
-                </button>
-            </div>
-            <button type="button" class="tool-btn active-toggle" id="notesToggle" title="Sunucu İpuçlarını Göster/Gizle">
-                <i class="fas fa-sticky-note"></i> İpuçları
-            </button>
-            <button type="button" class="tool-btn" id="themeToggle" title="Açık/Koyu Tema">
+            <button type="button" class="tool-btn" id="themeToggle" aria-label="Açık ve Koyu Tema" title="Açık/Koyu Tema">
                 <i class="fas fa-moon"></i>
             </button>
-            <button type="button" class="tool-btn" id="fullscreenToggle" title="Tam Ekran">
+            <button type="button" class="tool-btn" id="fullscreenToggle" aria-label="Tam Ekran" title="Tam Ekran">
                 <i class="fas fa-expand"></i>
             </button>
         </div>
@@ -787,32 +763,32 @@
     <main class="stage-container">
         <section class="topic-hero" id="topicHero"></section>
 
-        <nav class="step-nav" id="stepNav" aria-label="Ders Sunum Aşamaları"></nav>
+        <nav class="step-nav" id="stepNav" aria-label="Sunum Aşamaları"></nav>
 
         <section class="slide-panel" id="slidePanel"></section>
 
-        <aside class="portfolio-strip" aria-label="Hızlı Portfolyo Kanıtları">
+        <aside class="portfolio-strip" aria-label="Destekleyici Ders Materyalleri">
             <strong style="font-size: 0.85rem; color: var(--navy);">
-                <i class="fas fa-award" style="color: var(--green);"></i> Komisyon Soru-Cevap Hızlı Erişim:
+                <i class="fas fa-folder-open" style="color: var(--green);"></i> Destekleyici Ders Materyalleri ve Çalışmalar:
             </strong>
             <div class="portfolio-links">
-                <a class="portfolio-pill" href="https://modernsoruatlasi.com.tr/cbs-laboratuvari" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-globe"></i> MSA CBS Laboratuvarı
-                </a>
-                <a class="portfolio-pill" href="https://modernsoruatlasi.com.tr/student-workshop/oyun-ile-ogreniyorum/9/izohips-operasyonu" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-gamepad"></i> İzohips Operasyonu (MSA)
-                </a>
                 <a class="portfolio-pill" href="../module-rainfall.html" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-cloud-rain"></i> Oluşumuna Göre Yağışlar (MEB OGM 1.'si)
                 </a>
                 <a class="portfolio-pill" href="../module-winds.html" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-wind"></i> Sürekli Rüzgarlar (HTML5 Modül)
                 </a>
-                <a class="portfolio-pill" href="../module-5e.html" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-medal"></i> En İyi 5E İçerik (2016)
-                </a>
                 <a class="portfolio-pill" href="../module-scale.html" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-chalkboard"></i> EBA'da Yayında: Ölçek
+                    <i class="fas fa-chalkboard"></i> Harita Ölçek İlişkisi (EBA)
+                </a>
+                <a class="portfolio-pill" href="../module-5e.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-medal"></i> 5-E Öğrenme Modeli (2016)
+                </a>
+                <a class="portfolio-pill" href="https://modernsoruatlasi.com.tr/cbs-laboratuvari" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-globe"></i> MSA CBS Laboratuvarı
+                </a>
+                <a class="portfolio-pill" href="https://modernsoruatlasi.com.tr/student-workshop/oyun-ile-ogreniyorum/9/izohips-operasyonu" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-gamepad"></i> İzohips Operasyonu (MSA)
                 </a>
                 <a class="portfolio-pill" href="../project-pardus-asistan.html" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-linux"></i> Pardus ETAP 23
@@ -825,6 +801,7 @@
     </main>
 
     <div class="lightbox" id="imgLightbox" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i> Kapat</button>
         <img id="lightboxImg" src="" alt="Büyütülmüş Sunum Görseli">
     </div>
 
@@ -833,31 +810,28 @@
             {
                 badge: 'Konu 1 · 9. Sınıf 6. Ünite: Afetler ve Sürdürülebilir Çevre',
                 title: 'Yapılandırmacı Ders İşleme Modelleri: 5E ve 7E Modeli',
-                subtitle: 'Türkiye Yüzyılı Maarif Modeli beceri ve değer çerçevesiyle bütünleştirilmiş: Bergama Devlet Hastanesi yer seçimi üzerinden 5E/7E ders tasarımı.',
-                ek1: '<strong>EK-1 Odağı:</strong> Ders başlangıç-gelişme-bitiş tasarımı (10p), Alan öğretim yöntemleri (10p), EBA/MEBİ/ÖBA/OGM ilişkisi (5p).',
+                subtitle: 'Türkiye Yüzyılı Maarif Modeli beceri ve değer çerçevesiyle hazırlanan, Bergama Devlet Hastanesi yer seçimi senaryosu üzerinden 5E ve 7E ders tasarımı.',
                 steps: [
                     {
                         num: '1. Adım',
                         name: 'Giriş & Maarif Uyumu',
-                        duration: '4 dk',
                         icon: 'fa-bullseye',
-                        note: 'Girişte "Doğa mı kusurlu, biz mi?" sorusuyla 30.10.2020 Seferihisar (6,6) ve 28.10.2025 Bergama selini bağlayın; bunun Maarif Modeli Köprü Kurma (7E Elicit) adımı olduğunu vurgulayın.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
                                     <h3><i class="fas fa-compass"></i> Ders Tasarımının Odağı</h3>
                                     <ul>
-                                        <li><strong>Ünite / Kazanım:</strong> 9. Sınıf 6. Ünite – Afetler ve Sürdürülebilir Çevre (<em>COĞ.10.6.3: Mekânın özelliklerine göre afetlerden korunma uygulamalarına karar verebilme</em>).</li>
+                                        <li><strong>Ünite ve Öğrenme Çıktısı:</strong> 9. Sınıf 6. Ünite – Afetler ve Sürdürülebilir Çevre (<em>COĞ.10.6.3: Mekânın özelliklerine göre afetlerden korunma uygulamalarına karar verebilme</em>).</li>
                                         <li><strong>Problem Durumu:</strong> <em>"Doğa mı kusurlu, biz mi?"</em> — Depreme dayanıksız olduğu için yıkım kararı alınan Bergama Devlet Hastanesi için güvenli yeni yer seçimi.</li>
-                                        <li><strong>Giriş Vakaları:</strong> 30.10.2020 Seferihisar açıkları depremi (6,6) ve 28.10.2025 Bergama / Foça / Çandarlı sel felaketleri.</li>
+                                        <li><strong>Güncel Örnek Olaylar:</strong> 30.10.2020 Seferihisar açıkları depremi (6,6) ve 28.10.2025 Bergama, 24.10.2025 Foça, 11.11.2025 Çandarlı sel olayları.</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
                                     <h3><i class="fas fa-seedling"></i> Maarif Modeli Bütünleşmesi</h3>
                                     <ul>
-                                        <li><strong>Alan Becerileri:</strong> SBAB10.1 (Harita Okuma ve Yorumlama), SBAB10.2 (Harita Üzerinde Analiz ve Çıkarım), SBAB11.1 (Tablo/Diyagram Okuma).</li>
-                                        <li><strong>Okuryazarlıklar:</strong> OB1 Bilgi Okuryazarlığı, OB2 Dijital Okuryazarlık, OB4 Görsel Okuryazarlık.</li>
-                                        <li><strong>Erdem–Değer–Eylem:</strong> Duyarlılık (D5) ve Sorumluluk (D16) değerlerinin <em>"gelecek nesillerin güvenliği"</em> kararıyla eyleme dönüşmesi.</li>
+                                        <li><strong>Alan Becerileri:</strong> SBAB10.1 (Harita Okuma ve Yorumlama), SBAB10.2 (Harita Üzerinde Analiz ve Çıkarım), SBAB11.1 (Tablo ve Diyagram Okuma).</li>
+                                        <li><strong>Okuryazarlık Becerileri:</strong> OB1 Bilgi Okuryazarlığı, OB2 Dijital Okuryazarlık, OB4 Görsel Okuryazarlık.</li>
+                                        <li><strong>Erdem–Değer–Eylem:</strong> Duyarlılık (D5) ve Sorumluluk (D16) değerlerinin mekânsal karar süreçlerine yansıtılması.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -866,75 +840,73 @@
                     {
                         num: '2. Adım',
                         name: '5E vs 7E Çerçevesi',
-                        duration: '6 dk',
                         icon: 'fa-project-diagram',
-                        note: '5E\'nin üzerine 7E\'de eklenen Elicit (Ön Bilgileri Ortaya Çıkarma) ve Extend (Yeni Duruma Transfer) basamaklarının bu derste nasıl somutlaştığını tablo üzerinden gösterin.',
                         html: `
                             <div class="card-box">
                                 <h3><i class="fas fa-exchange-alt"></i> Afetlerden Korunma Dersinde 5E ve 7E Basamakları</h3>
-                                <table class="data-table">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>5E Modeli</th>
-                                            <th>7E Modeli</th>
-                                            <th>Bu Dersteki Somut Uygulama</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>1</strong></td>
-                                            <td><em>(Giriş içinde)</em></td>
-                                            <td><strong>Elicit (Ön Bilgiyi Açığa Çıkarma)</strong></td>
-                                            <td><em>Köprü Kurma:</em> Yakın çevre afet haberleri (QR) üzerinden öğrencilerin mevcut afet ve yer seçimi algısını yoklama.</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>2</strong></td>
-                                            <td><strong>Engage (Giriş)</strong></td>
-                                            <td><strong>Engage (İlgi Uyandırma)</strong></td>
-                                            <td>Yanlış yerleşime bağlı afet fotoğrafı ile <em>"Doğa mı kusurlu, biz mi?"</em> tartışması.</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>3</strong></td>
-                                            <td><strong>Explore (Keşfetme)</strong></td>
-                                            <td><strong>Explore (Keşfetme)</strong></td>
-                                            <td>4-5 istasyon grubunun 20m izgaralı Bergama İzohips Haritasında <strong>Kırmızı Fay Hattı, İzohips Sıklığı ve Vadi Tabanı</strong> kriterlerini analiz etmesi (20 dk).</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>4</strong></td>
-                                            <td><strong>Explain (Açıklama)</strong></td>
-                                            <td><strong>Explain (Açıklama)</strong></td>
-                                            <td>Grup sözcülerinin kararlarını <strong>Mentimeter Isı Haritası (Heatmap)</strong> üzerinde işaretlemesi ve sınıfça dijital sentez.</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>5</strong></td>
-                                            <td><strong>Elaborate (Derinleştirme)</strong></td>
-                                            <td><strong>Elaborate (Derinleştirme)</strong></td>
-                                            <td>Hata yapılan vadi tabanı/fay kenarı seçimlerinin sürdürülebilirlik ve toplumsal sorumluluk açısından tartışılması.</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>6</strong></td>
-                                            <td><strong>Evaluate (Değerlendirme)</strong></td>
-                                            <td><strong>Evaluate (Değerlendirme)</strong></td>
-                                            <td>Google Formlar Öz Değerlendirme Rubriği (4 ölçüt × 10p) + Mentimeter katılım verileri.</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>7</strong></td>
-                                            <td><em>(Derinleştirme içinde)</em></td>
-                                            <td><strong>Extend (Kapsamına Alma / Transfer)</strong></td>
-                                            <td><em>Performans Görevi &amp; Zenginleştirme:</em> "Bergama Güvenli Yaşam Alanı (Acil Toplanma &amp; Çadır Kent)" tasarımı + Google Earth Pro 3B ambulans lojistiği analizi.</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                <div class="table-scroll">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>5E Modeli</th>
+                                                <th>7E Modeli</th>
+                                                <th>Ders İçi Uygulama Akışı</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>1</strong></td>
+                                                <td><em>(Giriş içinde)</em></td>
+                                                <td><strong>Elicit (Ön Bilgiyi Açığa Çıkarma)</strong></td>
+                                                <td>Yakın çevre afet haberleri (QR) üzerinden öğrencilerin mevcut yer seçimi ve afet algısının belirlenmesi (Köprü Kurma).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>2</strong></td>
+                                                <td><strong>Engage (Giriş)</strong></td>
+                                                <td><strong>Engage (İlgi Uyandırma)</strong></td>
+                                                <td>Yanlış yerleşime bağlı afet fotoğrafı ile <em>"Doğa mı kusurlu, biz mi?"</em> tartışmasının başlatılması.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>3</strong></td>
+                                                <td><strong>Explore (Keşfetme)</strong></td>
+                                                <td><strong>Explore (Keşfetme)</strong></td>
+                                                <td>4–5 istasyon grubunun 20 m izgaralı Bergama İzohips Haritasında <strong>Kırmızı Fay Hattı, İzohips Sıklığı ve Vadi Tabanı</strong> ölçütlerini incelemesi.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>4</strong></td>
+                                                <td><strong>Explain (Açıklama)</strong></td>
+                                                <td><strong>Explain (Açıklama)</strong></td>
+                                                <td>Grup sözcülerinin seçilen bölgeleri <strong>Mentimeter Isı Haritası</strong> üzerinde işaretlemesi ve sınıfça değerlendirme.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>5</strong></td>
+                                                <td><strong>Elaborate (Derinleştirme)</strong></td>
+                                                <td><strong>Elaborate (Derinleştirme)</strong></td>
+                                                <td>Riskli vadi tabanı veya fay kenarı tercihlerinin afet yönetimi ve sürdürülebilirlik ilkeleriyle tartışılması.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>6</strong></td>
+                                                <td><strong>Evaluate (Değerlendirme)</strong></td>
+                                                <td><strong>Evaluate (Değerlendirme)</strong></td>
+                                                <td>Google Formlar Öz Değerlendirme Formu ve Mentimeter katılım verileri ile süreç odaklı ölçme.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>7</strong></td>
+                                                <td><em>(Derinleştirme içinde)</em></td>
+                                                <td><strong>Extend (Yeni Duruma Transfer)</strong></td>
+                                                <td>Öğrenilen ölçütlerin <em>"Bergama Acil Toplanma Alanı ve Çadır Kent"</em> tasarımına ve Google Earth Pro 3B lojistik analizine aktarılması.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         `
                     },
                     {
                         num: '3. Adım',
-                        name: 'Canlı Keşfetme & Materyal',
-                        duration: '10 dk',
+                        name: 'Ders Planı & Materyaller',
                         icon: 'fa-desktop',
-                        note: 'İlk sekmede hazırladığınız gerçek Hastane İzohips Haritası ile Farklılaştırılmış Çalışma Kâğıdını büyütüp (tıklayarak) gösterin; ardından canlı uMap veya ödüllü Yağışlar modülünü açın.',
                         demos: [
                             {
                                 label: '5-E Ders Planı (PDF)',
@@ -960,24 +932,22 @@
                     {
                         num: '4. Adım',
                         name: 'MEB Ekosistemi',
-                        duration: '4 dk',
                         icon: 'fa-school',
-                        note: 'Klasörünüzdeki MEBİ TYT Coğrafya ve OGM Materyal Konu Özetleri kaynaklarını nasıl ön hazırlık/pekiştirme için kullandığınızı özellikle belirtin (EK-1 Madde 2.3).',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
                                     <h3><i class="fas fa-laptop"></i> MEBİ · OGM Materyal · EBA · ÖBA</h3>
                                     <ul>
-                                        <li><strong>MEBİ &amp; OGM Materyal:</strong> Hazırlanan derste öğrenciler ön bilgi ve konu pekiştirmesi için <em>MEBİ TYT Coğrafya</em> ve <em>OGM Materyal Konu Özetleri</em> ile desteklenir (7E <em>Elicit</em> ve <em>Extend</em> uyumu).</li>
-                                        <li><strong>EBA:</strong> Geliştirilen etkileşimli HTML5/SCORM materyallerinin ülke genelinde paylaşımı (<em>Harita Ölçek İlişkisi</em> modülü EBA'da yayındadır).</li>
-                                        <li><strong>ÖBA:</strong> 5E/7E örnek ders planlarının ve dijital ısı haritası (Mentimeter) yöntemlerinin meslektaşlarla paylaşımı.</li>
+                                        <li><strong>MEBİ ve OGM Materyal:</strong> Öğrenciler konu öncesi hazırlık ve ders sonrası pekiştirme için <em>MEBİ TYT Coğrafya</em> ve <em>OGM Materyal Konu Özetleri</em> kaynaklarıyla desteklenir.</li>
+                                        <li><strong>EBA:</strong> Geliştirilen etkileşimli HTML5/SCORM içerikleri EBA üzerinden öğrencilerin erişimine sunulur (<em>Harita Ölçek İlişkisi</em> modülü EBA'da yayındadır).</li>
+                                        <li><strong>ÖBA:</strong> 5E ve 7E ders planı şablonları ile dijital sınıf içi uygulama örnekleri öğretmen paylaşımlarında kullanılır.</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
-                                    <h3><i class="fab fa-linux"></i> Pardus ETAP 23 &amp; Sınıf İçi Akış</h3>
+                                    <h3><i class="fab fa-linux"></i> Pardus ETAP 23 Uyumu</h3>
                                     <ul>
-                                        <li>Tüm harita ve simülasyonlar <strong>Pardus ETAP 23</strong> etkileşimli tahtalarında ek yazılım kurmadan tarayıcı üzerinden çalışır.</li>
-                                        <li>Kâğıt-kalem istasyon çalışması (20 dk) ile dijital ısı haritasının (Mentimeter) birleştirilmesi hibrit/dengeli teknoloji kullanımına örnektir.</li>
+                                        <li>Hazırlanan tüm web haritaları ve etkileşimli modüller <strong>Pardus ETAP 23</strong> etkileşimli tahtalarında ek kurulum gerektirmeden tarayıcı üzerinden çalışır.</li>
+                                        <li>Basılı izohips haritası üzerindeki grup çalışması ile tahtadaki Mentimeter ısı haritası birbirini tamamlar.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -986,20 +956,18 @@
                     {
                         num: '5. Adım',
                         name: 'Ölçme & Farklılaştırma',
-                        duration: '4 dk',
                         icon: 'fa-clipboard-check',
-                        note: 'QR kodları tahtadan okutularak sınıfın anında Mentimeter Isı Haritası ve Google Formlar Öz Değerlendirme Formuna nasıl katıldığını gösterin.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
-                                    <h3><i class="fas fa-tasks"></i> Süreç Odaklı Ölçme ve Rubrik</h3>
+                                    <h3><i class="fas fa-tasks"></i> Süreç Odaklı Ölçme ve Öz Değerlendirme</h3>
                                     <ul>
-                                        <li><strong>Dijital Sentez:</strong> Mentimeter Isı Haritası (Heatmap) üzerinden sınıfın risk algısının anlık analizi.</li>
+                                        <li><strong>Sınıf İçi Sentez:</strong> Mentimeter Isı Haritası üzerinden grupların mekânsal tercihlerinin toplu değerlendirilmesi.</li>
                                         <li><strong>Öz Değerlendirme Formu (40 Puan):</strong>
-                                            <br>1) Kırmızı fay hattını temel kriter aldım mı? (10p)
-                                            <br>2) Gelecek nesillerin güvenliğini (Sorumluluk) düşündüm mü? (10p)
+                                            <br>1) Kırmızı fay hattını yer seçimimde temel ölçüt olarak kullandım mı? (10p)
+                                            <br>2) Gelecek nesillerin güvenliğini (Sorumluluk Değeri) düşündüm mü? (10p)
                                             <br>3) Sel ve heyelan güvenliğini sorguladım mı? (10p)
-                                            <br>4) Coğrafi bilgimi toplumsal sorun çözmede kullandım mı? (10p)
+                                            <br>4) Coğrafi bilgimi toplumsal bir sorunu çözmek için kullandım mı? (10p)
                                         </li>
                                     </ul>
                                     <div class="qr-row">
@@ -1016,30 +984,9 @@
                                 <div class="card-box">
                                     <h3><i class="fas fa-sliders-h"></i> Zenginleştirme ve Destekleme</h3>
                                     <ul>
-                                        <li><strong>Zenginleştirme:</strong> Hızlı ilerleyen gruplar seçtikleri koordinatı <em>Google Earth Pro 3B</em> görünümünde açıp ambulans ulaşımı (lojistik) ve zemin iyileştirme maliyet-fayda analizi yapar; <em>Teknik Danışman / Sözcü</em> rolü üstlenir.</li>
-                                        <li><strong>Destekleme:</strong> Karmaşık haritada zorlananlar için fay hattı ve dik yamaçların önceden hafif tonlandığı <em>Yönlendirilmiş Çalışma Kâğıtları</em>, 3B topoğrafya maketleri ve adım adım eleme (önce fay, sonra vadi) uygulanır.</li>
+                                        <li><strong>Zenginleştirme:</strong> Hızlı ilerleyen öğrenciler seçilen koordinatı <em>Google Earth Pro 3B</em> görünümünde inceleyerek ambulans ulaşımı (lojistik) ve maliyet-fayda değerlendirmesi yapar.</li>
+                                        <li><strong>Destekleme:</strong> Karmaşık haritalarda zorlanan öğrenciler için fay hattı ve dik yamaçların hafif tonlandığı <em>Yönlendirilmiş Çalışma Kâğıtları</em>, 3B topoğrafya maketleri ve aşamalı eleme yöntemi uygulanır.</li>
                                     </ul>
-                                </div>
-                            </div>
-                        `
-                    },
-                    {
-                        num: '6. Adım',
-                        name: 'Soru-Cevap Hazırlığı',
-                        duration: '2 dk',
-                        icon: 'fa-comments',
-                        note: '"5E/7E benim için teorik bir şablon değil; kâğıt izohips haritasını, Mentimeter ısı haritasını ve Google Earth Pro\'yu tek bir Maarif Modeli hikâyesinde birleştiren pratik bir sınıf yönetimidir" diyerek bitirin.',
-                        html: `
-                            <div class="grid-2">
-                                <div class="card-box">
-                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 1</h3>
-                                    <p><strong>"Neden hem basılı izohips haritası hem dijital Mentimeter kullandınız?"</strong></p>
-                                    <p><strong>Yanıt Çerçevesi:</strong> Keşfetme adımında öğrencilerin kalemle harita üzerinde tartışıp çizim yapması kinestetik ve iş birlikli öğrenmeyi güçlendirir; Açıklama adımında ise Mentimeter Isı Haritası tüm grubun kararlarını tahtada anlık sentezleyerek toplu dönüt sağlar.</p>
-                                </div>
-                                <div class="card-box">
-                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 2</h3>
-                                    <p><strong>"7E modelindeki Extend (Transfer) basamağını derste nasıl görürüz?"</strong></p>
-                                    <p><strong>Yanıt Çerçevesi:</strong> Öğrencilerin hastane yeri seçiminde öğrendikleri fay–eğim–vadi kriterlerini Performans Görevi olarak <em>"Bergama Acil Toplanma Alanı ve Çadır Kent"</em> tasarımına ve Google Earth Pro lojistik analizine aktarmalarıyla sağlanır.</p>
                                 </div>
                             </div>
                         `
@@ -1049,30 +996,27 @@
             {
                 badge: 'Konu 2 · MSA CBS Laboratuvarı & Mekânsal Analizler',
                 title: 'CBS Tabanlı Ders Materyali Geliştirme',
-                subtitle: 'Modern Soru Atlası üzerinde geliştirdiğiniz Web Tabanlı CBS Laboratuvarı (TOC, Tampon, Kesişim, Koroplet) ve Google Earth Engine tabanlı Bergama analizleri.',
-                ek1: '<strong>EK-1 Odağı:</strong> Teknolojik/bilimsel gelişmelere hâkimiyet (5p), CBS materyali ile dersi zenginleştirme (10p), MEB uyumu.',
+                subtitle: 'Modern Soru Atlası üzerinde geliştirilen Web Tabanlı CBS Laboratuvarı (TOC, Tampon, Kesişim, Koroplet) ile Google Earth Engine tabanlı Bergama mekânsal analizleri.',
                 steps: [
                     {
                         num: '1. Adım',
-                        name: 'Neden Web CBS?',
-                        duration: '3-4 dk',
+                        name: 'Pedagojik Gerekçe',
                         icon: 'fa-bullseye',
-                        note: 'Öğrencilerin okulda ağır masaüstü CBS yazılımları kurmadan doğrudan tarayıcıda gerçek CBS işlemleri (Tampon, Kesişim, Katman Yönetimi, Koroplet) yapabilmesinin önemini vurgulayın.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
-                                    <h3><i class="fas fa-layer-group"></i> Pedagojik Gerekçe</h3>
+                                    <h3><i class="fas fa-layer-group"></i> Coğrafya Öğretiminde CBS'nin Rolü</h3>
                                     <ul>
-                                        <li><strong>Soyuttan Somuta:</strong> Coğrafi bilgi yalnızca statik harita görüntüsü değil; katmanları açılıp kapanan, sorgulanabilen ve analiz edilebilen canlı bir veri setidir.</li>
-                                        <li><strong>Maarif Modeli Becerileri:</strong> <em>SBAB10.1</em> Harita Okuma, <em>SBAB10.2</em> Harita Üzerinde Analiz ve Çıkarım, <em>OB2</em> Dijital ve <em>OB4</em> Görsel Okuryazarlık.</li>
-                                        <li><strong>Yerel Gerçeklik:</strong> Öğrencinin kendi yaşadığı çevre (Bergama Havzası) üzerinde sel, NDVI ve zemin analizi yapması kalıcılığı katlar.</li>
+                                        <li><strong>Sorgulanabilir Veri:</strong> Öğrenci haritayı yalnızca ezberlenen statik bir görsel olarak değil, katmanları açılıp kapanabilen ve analiz edilebilen bir veri seti olarak kullanır.</li>
+                                        <li><strong>Maarif Modeli Becerileri:</strong> <em>SBAB10.1</em> Harita Okuma, <em>SBAB10.2</em> Harita Üzerinde Analiz ve Çıkarım Yapma, <em>OB2</em> Dijital ve <em>OB4</em> Görsel Okuryazarlık.</li>
+                                        <li><strong>Yerel Bağlam:</strong> Öğrencinin yaşadığı çevre (Bergama Havzası) üzerinde sel, NDVI ve zemin analizi yapması öğrenmeyi somutlaştırır.</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
-                                    <h3><i class="fas fa-tools"></i> Geliştirilen İki Tamamlayıcı Katman</h3>
+                                    <h3><i class="fas fa-tools"></i> Kullanılan İki Tamamlayıcı Yapı</h3>
                                     <ul>
-                                        <li><strong>1. MSA CBS Laboratuvarı (Web CBS Motoru):</strong> Türkiye Yüzyılı Maarif Modeli uyumlu etkileşimli katman yönetimi ve mekânsal analiz ortamı.</li>
-                                        <li><strong>2. GEE &amp; Sentinel-2 Modülleri:</strong> Bulut tabanlı büyük veri analiziyle üretilen Bergama Sel Riski, NDVI Bitki Sağlığı ve Zemin Stabilite karşılaştırma haritaları.</li>
+                                        <li><strong>1. MSA CBS Laboratuvarı (Web CBS):</strong> Kurulum gerektirmeden tarayıcı üzerinden katman yönetimi ve temel mekânsal analizlerin yapılabildiği eğitim ortamı.</li>
+                                        <li><strong>2. GEE ve Sentinel-2 Modülleri:</strong> Bulut tabanlı uydu verileriyle üretilen Bergama Sel Riski, NDVI Bitki Sağlığı ve Zemin Stabilite karşılaştırma haritaları.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1081,57 +1025,55 @@
                     {
                         num: '2. Adım',
                         name: 'MSA CBS Mimarisi',
-                        duration: '5-6 dk',
                         icon: 'fa-cogs',
-                        note: 'Kendi geliştirdiğiniz MSA CBS Laboratuvarı\'nın 4 temel CBS fonksiyonunu (TOC, Tampon, Kesişim, Koroplet) akademik ama sade sınıf örnekleriyle anlatın.',
                         html: `
                             <div class="card-box">
-                                <h3><i class="fas fa-sitemap"></i> MSA CBS Laboratuvarı Temel Yetenekleri ve Ders Karşılığı</h3>
-                                <table class="data-table">
-                                    <thead>
-                                        <tr>
-                                            <th>CBS Modülü</th>
-                                            <th>Teknik İşlev</th>
-                                            <th>Coğrafya Dersindeki Kullanımı</th>
-                                            <th>Kazandırılan Muhakeme</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>Katman Yönetimi (TOC)</strong></td>
-                                            <td>Tematik katmanları açma, kapama, şeffaflık ve sıralama</td>
-                                            <td>Fiziki, beşerî ve risk katmanlarını üst üste çakıştırma</td>
-                                            <td>Çok faktörlü mekânsal ilişki kurma</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Tampon Analizi (Buffer)</strong></td>
-                                            <td>Nokta/çizgi/poligon etrafında belirli mesafe zonu üretme</td>
-                                            <td>Fay hattı veya akarsu etrafında 500 m / 1 km risk tamponu oluşturma</td>
-                                            <td>Afet güvenlik mesafesi ve etki alanı belirleme</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Kesişim (Intersect)</strong></td>
-                                            <td>İki katmanın ortak çakışan alanlarını tespit etme</td>
-                                            <td>Sel risk alanı ile yerleşim alanlarının kesiştiği mahalleleri bulma</td>
-                                            <td>Risk altındaki nüfus/yapı analizi</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Koroplet Harita Motoru</strong></td>
-                                            <td>Veri değerlerine göre alanları renk tonlarıyla sınıflandırma</td>
-                                            <td>Nüfus yoğunluğu, yağış veya kuraklık verilerini alansal görselleştirme</td>
-                                            <td>Dağılış ve yoğunluk yorumlama</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                <h3><i class="fas fa-sitemap"></i> MSA CBS Laboratuvarı Temel İşlevleri ve Ders Karşılığı</h3>
+                                <div class="table-scroll">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>CBS Modülü</th>
+                                                <th>Teknik İşlev</th>
+                                                <th>Coğrafya Dersindeki Kullanımı</th>
+                                                <th>Kazandırılan Beceri</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Katman Yönetimi (TOC)</strong></td>
+                                                <td>Tematik katmanları açma, kapama, şeffaflık ve sıralama</td>
+                                                <td>Fiziki, beşerî ve risk katmanlarını üst üste çakıştırma</td>
+                                                <td>Çok faktörlü mekânsal ilişki kurma</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Tampon Analizi (Buffer)</strong></td>
+                                                <td>Nokta, çizgi veya alan etrafında belirli mesafe zonu üretme</td>
+                                                <td>Fay hattı veya akarsu etrafında güvenlik mesafesi oluşturma</td>
+                                                <td>Etki alanı ve risk sınırı belirleme</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Kesişim (Intersect)</strong></td>
+                                                <td>İki katmanın ortak çakışan alanlarını tespit etme</td>
+                                                <td>Sel risk alanı ile yerleşim alanlarının kesiştiği yerleri bulma</td>
+                                                <td>Risk altındaki alanları saptama</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Koroplet Harita Motoru</strong></td>
+                                                <td>Sayısal değerlere göre alanları renk tonlarıyla sınıflandırma</td>
+                                                <td>Nüfus yoğunluğu, yağış veya kuraklık verilerini görselleştirme</td>
+                                                <td>Dağılış ve yoğunluk yorumlama</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         `
                     },
                     {
                         num: '3. Adım',
                         name: 'Canlı CBS Laboratuvarı',
-                        duration: '12 dk',
                         icon: 'fa-map',
-                        note: 'İlk sekmeden "MSA CBS Laboratuvarını Canlı Aç" butonuyla modernsoruatlasi.com.tr/cbs-laboratuvari sayfasını tam ekran yeni sekmede açıp komisyona Buffer/Kesişim/TOC gösterin; ardından alttaki diğer sekmelerden Bergama Sel, NDVI ve Zemin analizlerini doğrudan bu ekranda kaydırın!',
                         demos: [
                             {
                                 label: 'MSA CBS Laboratuvarı (Canlı Platform)',
@@ -1163,24 +1105,22 @@
                     {
                         num: '4. Adım',
                         name: 'MEB Ekosistemi',
-                        duration: '4 dk',
                         icon: 'fa-school',
-                        note: 'EK-1 Madde 2.3: MSA CBS Laboratuvarı ve GEE materyallerinin Pardus ETAP 23 üzerinde kurulumsuz çalışması, EBA/MEBİ/ÖBA ile bütünleşmesi.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
                                     <h3><i class="fas fa-network-wired"></i> MEBİ · EBA · ÖBA Entegrasyonu</h3>
                                     <ul>
-                                        <li><strong>EBA &amp; Ders Kitapları:</strong> Ders kitaplarındaki harita okuma, nüfus ve afet kazanımlarının canlı Web CBS katmanlarıyla somutlaştırılması.</li>
-                                        <li><strong>MEBİ:</strong> Konu anlatımı sonrası öğrencilerin uzaktan algılama ve CBS temelli harita okuma sorularıyla bireysel pekiştirme yapması.</li>
-                                        <li><strong>ÖBA:</strong> Coğrafya öğretmenlerinin sınıf içinde karmaşık masaüstü kurulumu olmadan Web CBS materyali kullanabilmesi.</li>
+                                        <li><strong>EBA ve Ders Kitapları:</strong> Ders kitaplarındaki harita okuma, nüfus ve afet kazanımlarının etkileşimli Web CBS katmanlarıyla desteklenmesi.</li>
+                                        <li><strong>MEBİ:</strong> Konu anlatımı sonrası öğrencilerin uzaktan algılama ve harita yorumlama sorularıyla bireysel pekiştirme yapması.</li>
+                                        <li><strong>ÖBA:</strong> Coğrafya öğretmenlerinin masaüstü kurulumu gerektirmeden Web CBS materyallerini derslerinde kullanabilmesi.</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
-                                    <h3><i class="fab fa-linux"></i> Pardus ETAP 23 &amp; Sıfır Kurulum</h3>
+                                    <h3><i class="fab fa-linux"></i> Pardus ETAP 23 ve Çevrimdışı Kullanım</h3>
                                     <ul>
-                                        <li><strong>Sıfır Lisans / Sıfır Kurulum:</strong> Okul BT sınıflarında veya etkileşimli tahtalarda yalnızca modern bir tarayıcı yeterlidir.</li>
-                                        <li><strong>Çevrimdışı Dayanıklılık:</strong> Üretilen Sel, NDVI ve Zemin modülleri statik HTML5 çıktısı olarak internet olmadığında da çalışabilir.</li>
+                                        <li><strong>Kurulumsuz Çalışma:</strong> Okul BT sınıflarında ve etkileşimli tahtalarda yalnızca tarayıcı üzerinden çalışır; ek yazılım veya lisans gerektirmez.</li>
+                                        <li><strong>Statik HTML5 Modüller:</strong> Bergama Sel, NDVI ve Zemin modülleri çevrimdışı ortamlarda da etkileşimli sürgüleriyle çalışmaya devam eder.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1189,15 +1129,13 @@
                     {
                         num: '5. Adım',
                         name: 'Ölçme & Mekânsal Çıkarım',
-                        duration: '3 dk',
                         icon: 'fa-check-double',
-                        note: 'CBS tabanlı derste ölçmenin öğrencinin analiz sonucunu yorumlayıp gerekçeli karar üretmesine dayandığını vurgulayın.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
                                     <h3><i class="fas fa-search-location"></i> Uygulamalı Ölçme Görevleri</h3>
                                     <ul>
-                                        <li><strong>Tampon &amp; Kesişim Görevi:</strong> MSA CBS Laboratuvarı'nda akarsu/fay etrafına tampon atıp kesişen yerleşim alanlarını raporlama.</li>
+                                        <li><strong>Tampon ve Kesişim Görevi:</strong> MSA CBS Laboratuvarı'nda akarsu veya fay hattı etrafına tampon uygulayıp kesişen yerleşim alanlarını raporlama.</li>
                                         <li><strong>NDVI Yorumlama:</strong> Sentinel-2 üzerinden 0,2'nin altındaki su stresli alanları belirleyip tarımsal sulama önerisi geliştirme.</li>
                                         <li><strong>Koroplet Analizi:</strong> Bölgesel yoğunluk farklarının fiziki ve beşerî nedenlerini açıklama.</li>
                                     </ul>
@@ -1205,31 +1143,10 @@
                                 <div class="card-box">
                                     <h3><i class="fas fa-ruler-combined"></i> Değerlendirme Ölçütleri</h3>
                                     <ul>
-                                        <li>Doğru CBS aracını/katmanını seçebilme.</li>
-                                        <li>Harita kanıtlarıyla tutarlı mekânsal çıkarım yapabilme.</li>
-                                        <li>Sürdürülebilirlik ve afet güvenliği gerekçesi sunabilme.</li>
+                                        <li>Kazanıma uygun CBS aracını ve katmanı seçebilme.</li>
+                                        <li>Harita verilerine dayanarak tutarlı mekânsal çıkarım yapabilme.</li>
+                                        <li>Afet güvenliği ve sürdürülebilirlik açısından gerekçeli karar sunabilme.</li>
                                     </ul>
-                                </div>
-                            </div>
-                        `
-                    },
-                    {
-                        num: '6. Adım',
-                        name: 'Soru-Cevap Hazırlığı',
-                        duration: '2 dk',
-                        icon: 'fa-comments',
-                        note: '"Amacımız her öğrenciyi CBS mühendisi yapmak değil; haritayı ve mekânsal veriyi sorgulayabilen veri okuryazarı bireyler yetiştirmek" cümlesiyle kapatın.',
-                        html: `
-                            <div class="grid-2">
-                                <div class="card-box">
-                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 1</h3>
-                                    <p><strong>"Ortaöğretim düzeyinde Tampon (Buffer) veya Kesişim (Intersect) kavramları öğrencilere ağır gelmez mi?"</strong></p>
-                                    <p><strong>Yanıt Çerçevesi:</strong> Kavramları teknik jargonla değil; <em>"Fay hattına en fazla ne kadar yaklaşabiliriz?"</em> (Tampon) ve <em>"Sel bölgesiyle hangi mahalleler çakışıyor?"</em> (Kesişim) gibi gerçek hayat sorularıyla somutlaştırdığımız için 9. sınıf öğrencileri rahatlıkla kavrar.</p>
-                                </div>
-                                <div class="card-box">
-                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 2</h3>
-                                    <p><strong>"Öğretmenler kendi verileriyle nasıl materyal üretebilir?"</strong></p>
-                                    <p><strong>Yanıt Çerçevesi:</strong> MSA CBS Laboratuvarı üzerinden hazır katmanlarla doğrudan çalışabildiği gibi, GEE/QGIS veya uMap çıktıları da birkaç adımda sınıf içi web materyaline dönüştürülebilir.</p>
                                 </div>
                             </div>
                         `
@@ -1239,31 +1156,28 @@
             {
                 badge: 'Konu 3 · 9. Sınıf 2. Ünite: Mekânın Aynası Haritalar (İzohipsler)',
                 title: 'Oyunlaştırma, Etkinlik ve Dijital Araçlarla Coğrafya Dersi Tasarımı',
-                subtitle: 'Dijital Öğretmen Yeterlikleri çerçevesinde tasarlanan; 9. sınıf İzohips konusunu Saha Kılavuzu, İzohips Operasyonu ve Karargâh Analitiği ile birleştiren ders modeli.',
-                ek1: '<strong>EK-1 Odağı:</strong> Öğrenci katılımı &amp; özgün etkinlik tasarımı (10p), Dijital materyal kullanma/ölçme (5p + 10p).',
+                subtitle: 'Dijital Öğretmen Yeterlikleri çerçevesinde tasarlanan; İzohips Operasyonu, Dijital Kaçış Odaları, Oyunla Öğreniyorum ve Karargâh Analitiği ile bütüncül ders modeli.',
                 steps: [
                     {
                         num: '1. Adım',
                         name: 'Dijital Yeterlik & Kuram',
-                        duration: '4 dk',
                         icon: 'fa-award',
-                        note: 'Klasörünüzdeki "Dijital Öğretmen Yeterlikleri Çerçevesi" belgesini referans göstererek çalışmanızın yalnızca bir oyun değil, kuramsal temelli bir tasarım olduğunu vurgulayın.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
                                     <h3><i class="fas fa-certificate"></i> MEB Dijital Öğretmen Yeterlikleri Dayanağı</h3>
                                     <ul>
                                         <li><strong>1. Dijital Okuryazarlık (DO):</strong> Veri okuryazarlığı (1.2), dijital içerik üretme ve paylaşımı (1.3), iş birliği (1.5).</li>
-                                        <li><strong>2. Öğrenme ve Öğretmede Dijital Teknolojiler (ÖÖDT):</strong> Dijital materyal seçme/oluşturma/kullanma (2.2.1–2.2.4), öğrenme ortamını tasarlama (2.2.5) ve <strong>ölçme-değerlendirme / anlık geri bildirim (2.3.1–2.3.3)</strong>.</li>
+                                        <li><strong>2. Öğrenme ve Öğretmede Dijital Teknolojiler (ÖÖDT):</strong> Dijital materyal seçme, oluşturma ve kullanma (2.2.1–2.2.4), öğrenme ortamını tasarlama (2.2.5) ve biçimlendirici ölçme–geri bildirim (2.3.1–2.3.3).</li>
                                         <li><strong>3. Kapsayıcı, Sürdürülebilir ve Etik Kullanım (KSEK):</strong> Erişilebilirlik (3.4), farklılaştırma (3.5) ve kişisel veri güvenliği (3.2).</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
-                                    <h3><i class="fas fa-gamepad"></i> Oyunlaştırma (Gamification) Kurgusu</h3>
+                                    <h3><i class="fas fa-gamepad"></i> Oyunlaştırma Kurgusu</h3>
                                     <ul>
                                         <li><strong>Ünite:</strong> 9. Sınıf 2. Ünite – <em>Mekânın Aynası Haritalar</em> (Eş Yükselti Eğrisi / İzohips Yöntemi).</li>
-                                        <li><strong>Rol &amp; Hikâye:</strong> Öğrenci bir <em>"Saha Ajanı"</em>, öğretmen ise canlı ilerlemeyi izleyen <em>"Karargâh Analisti"</em>dir.</li>
-                                        <li><strong>İçsel Motivasyon:</strong> 10 kademeli harita görevi, anlık geri bildirim, puanlama ve sınıf içi sağlıklı rekabet.</li>
+                                        <li><strong>Senaryo ve Rol:</strong> Öğrenci harita görevlerini çözen bir <em>"Saha Ajanı"</em>, öğretmen ise sınıf ilerleyişini izleyen <em>"Karargâh Analisti"</em>dir.</li>
+                                        <li><strong>Öğrenme Döngüsü:</strong> 10 aşamalı görev yapısı, anlık geri bildirim, puanlama ve sınıf içi grup etkileşimi.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1272,68 +1186,66 @@
                     {
                         num: '2. Adım',
                         name: 'Saha Kılavuzu & Araçlar',
-                        duration: '5-6 dk',
                         icon: 'fa-toolbox',
-                        note: 'Öğrencinin oyuna girmeden önce "Saha Kılavuzu" ile temel izohips kurallarını keşfettiğini, ardından oyun görevleriyle uyguladığını anlatın.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
                                     <h3><i class="fas fa-book-open"></i> Saha Kılavuzu: İzohips Kavram Yapısı</h3>
                                     <ul>
-                                        <li><strong>Temel Kurallar:</strong> İzohips, İzobat (eş derinlik), 0 m kıyı çizgisi, eküidistans (yükselti farkı), eğim–sıklık ilişkisi, eğrilerin birbirini kesmemesi ve akarsu iki yakasının eşit yükseltisi.</li>
-                                        <li><strong>Yer Şekilleri:</strong> Tepe, Doruk (Zirve), Boyun, Yamaç, Vadi (yükselti artan yöne büklüm), Sırt (yükselti azalan yöne büklüm), Çukur (içe ok), Delta, Haliç, Plato, Ova, Şelale ve Falez.</li>
-                                        <li><strong>Uygulama Becerisi:</strong> 4 adımda Topoğrafik Profil Çıkarma.</li>
+                                        <li><strong>Temel Kurallar:</strong> İzohips, izobat (eş derinlik), 0 m kıyı çizgisi, eküidistans (yükselti farkı), eğim–sıklık ilişkisi, eğrilerin birbirini kesmemesi ve akarsu iki yakasının eşit yükseltisi.</li>
+                                        <li><strong>Yer Şekilleri:</strong> Tepe, doruk (zirve), boyun, yamaç, vadi (yükseltinin arttığı yöne büklüm), sırt (yükseltinin azaldığı yöne büklüm), çukur (içe ok), delta, haliç, plato, ova, şelale ve falez.</li>
+                                        <li><strong>Uygulama Becerisi:</strong> 4 adımda topoğrafik profil çıkarma.</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
                                     <h3><i class="fas fa-th-large"></i> Ders İçi Dijital Araç Ekosistemi</h3>
-                                    <table class="data-table" style="margin-top:0;">
-                                        <thead>
-                                            <tr>
-                                                <th>Araç</th>
-                                                <th>Sınıf İçi Görevi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td><strong>İzohips Operasyonu (MSA)</strong></td>
-                                                <td>10 saha görevi + KML/online izohips haritasında yer şekli bulma</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Kaçış Odası Oyunları (MSA)</strong></td>
-                                                <td>Şifre, ipucu ve coğrafi bulmacalarla zamana karşı çıkış senaryoları</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Oyunla Öğreniyorum (9-12)</strong></td>
-                                                <td>Maarif Modeli tüm sınıf düzeylerine uygun vaka analizi ve harita oyunları</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Karargâh Paneli (Firebase)</strong></td>
-                                                <td>Öğretmenin öğrenci ilerleyişini ve hata yaptığı soruları anlık izlemesi</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Bergama 2050 (TÜBİTAK)</strong></td>
-                                                <td>Eko-XP ve rozetlerle iklim karar simülasyonu</td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Tinkercad 3D &amp; Ölçek</strong></td>
-                                                <td>Koordinat/katman modelleme ve EBA ölçek ilişkisi</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                    <div class="table-scroll" style="margin-top:0;">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Araç</th>
+                                                    <th>Sınıf İçi İşlevi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>İzohips Operasyonu (MSA)</strong></td>
+                                                    <td>10 saha görevi ve online izohips haritasında yer şekli bulma</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Kaçış Odası Oyunları (MSA)</strong></td>
+                                                    <td>Coğrafi ipuçları ve şifrelerle zamana karşı dijital kaçış senaryoları</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Oyunla Öğreniyorum (9–12)</strong></td>
+                                                    <td>Maarif Modeli tüm sınıf düzeylerine uygun vaka analizi ve harita oyunları</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Karargâh Paneli (Firebase)</strong></td>
+                                                    <td>Öğretmenin öğrenci ilerleyişini ve hata yaptığı soruları anlık izlemesi</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Bergama 2050 (TÜBİTAK)</strong></td>
+                                                    <td>Eko-XP ve rozetlerle iklim karar simülasyonu</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Tinkercad 3D &amp; Ölçek</strong></td>
+                                                    <td>Koordinat/katman modelleme ve EBA ölçek ilişkisi</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                         `
                     },
                     {
                         num: '3. Adım',
-                        name: 'Canlı Oyun & Karargâh',
-                        duration: '12 dk',
+                        name: 'Canlı Oyun & Kaçış Odası',
                         icon: 'fa-gamepad',
-                        note: 'Burada "İzohips Operasyonunu Canlı Başlat" butonuyla Modern Soru Atlası\'ndaki oyunu yeni sekmede açın; ayrıca Karargâh Öğretmen Panelini ve alttaki ekran görüntülerini komisyona gösterin.',
                         demos: [
                             {
-                                label: 'Oyunlaştırma Platformu (MSA + Karargâh)',
+                                label: 'Oyunlaştırma Platformu (MSA + Kaçış Odası)',
                                 icon: 'fa-gamepad',
                                 type: 'launch-game',
                                 url: 'https://modernsoruatlasi.com.tr/student-workshop/oyun-ile-ogreniyorum/9/izohips-operasyonu',
@@ -1359,24 +1271,22 @@
                     {
                         num: '4. Adım',
                         name: 'MEB Ekosistemi',
-                        duration: '4 dk',
                         icon: 'fa-school',
-                        note: 'Modern Soru Atlası, EBA, MEBİ ve ÖBA arasındaki tamamlayıcı iş birliğini özellikle vurgulayın.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
                                     <h3><i class="fas fa-graduation-cap"></i> MEBİ · EBA · ÖBA Bağlantısı</h3>
                                     <ul>
-                                        <li><strong>EBA:</strong> <em>Harita Ölçek İlişkisi</em> materyalinin doğrudan EBA'da yayımlanması ve tüm coğrafya sınıflarına açılması.</li>
-                                        <li><strong>MEBİ:</strong> Oyunlaştırma ile kavranan izohips ve harita bilgisi konularının MEBİ bireysel öğrenme testleriyle pekiştirilmesi.</li>
-                                        <li><strong>ÖBA:</strong> Öğretmenlerin <em>Modern Soru Atlası</em> üzerinden kodlama bilmeden Google E-Tablolar aracılığıyla kendi etkinlik ve sorularını üretebilmesi.</li>
+                                        <li><strong>EBA:</strong> <em>Harita Ölçek İlişkisi</em> modülü EBA üzerinden tüm coğrafya öğretmen ve öğrencilerinin kullanımına sunulmuştur.</li>
+                                        <li><strong>MEBİ:</strong> Oyunlaştırma etkinlikleri ile kavranan izohips ve harita bilgisi konuları MEBİ bireysel testleriyle pekiştirilir.</li>
+                                        <li><strong>ÖBA:</strong> Öğretmenler <em>Modern Soru Atlası</em> üzerinden kodlama bilgisi gerektirmeden Google E-Tablolar aracılığıyla kendi etkileşimli etkinliklerini hazırlayabilir.</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
                                     <h3><i class="fas fa-universal-access"></i> Kapsayıcılık ve Farklılaştırma (KSEK 3.4–3.5)</h3>
                                     <ul>
-                                        <li><strong>Çift Mod &amp; Erişilebilirlik:</strong> Öğrenci seviyesine göre yönlendirici ipuçları ve kademeli görev zorluğu.</li>
-                                        <li><strong>Veri Güvenliği (3.2):</strong> Öğrenci kişisel verilerini korumaya özen gösteren kod/takma ad tabanlı oturum veya anonim istatistik yapısı.</li>
+                                        <li><strong>Kademeli Zorluk:</strong> Öğrenci düzeyine göre yönlendirici ipuçları ve aşamalı görev kurgusu sunar.</li>
+                                        <li><strong>Veri Güvenliği (KSEK 3.2):</strong> Öğrenci kişisel verilerinin korunmasına uygun oturum ve sınıf içi istatistik yapısı kullanılır.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -1385,47 +1295,241 @@
                     {
                         num: '5. Adım',
                         name: 'Ölçme & Karargâh Analitiği',
-                        duration: '3-4 dk',
                         icon: 'fa-chart-line',
-                        note: 'Oyunun sonunda öğretmenin elinde somut bir ölçme verisi oluştuğunu (Karargâh Paneli + Dinamik Soru Editörü + Değerlendirme Formu) anlatın.',
                         html: `
                             <div class="grid-2">
                                 <div class="card-box accent">
                                     <h3><i class="fas fa-tachometer-alt"></i> Öğretmen Karargâh Paneli (ÖÖDT 2.3)</h3>
                                     <ul>
-                                        <li><strong>Anlık Takip:</strong> Öğrencilerin 10 görevdeki ilerleyişini, harcadığı süreyi ve hangi yer şekli sorusunda zorlandığını gerçek zamanlı görme.</li>
-                                        <li><strong>Dinamik Soru Editörü:</strong> Öğretmenin sınıfın ihtiyacına göre yeni izohips soruları ekleyip düzenleyebilmesi.</li>
-                                        <li><strong>Anında Dönüt:</strong> Yanlış cevapta yalnızca "yanlış" demek yerine harita üzerinde doğru ipucunu sunma.</li>
+                                        <li><strong>Anlık Takip:</strong> Öğrencilerin 10 görevdeki ilerleyişini, süresini ve hata yaptığı yer şekli sorularını canlı olarak izleme.</li>
+                                        <li><strong>Dinamik Soru Editörü:</strong> Sınıf düzeyine göre yeni izohips soruları ekleyebilme ve düzenleyebilme.</li>
+                                        <li><strong>Anında Geri Bildirim:</strong> Yanlış cevapta harita üzerinde doğru yönlendirici ipucu sunma.</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
-                                    <h3><i class="fas fa-clipboard-list"></i> Çoklu Değerlendirme Çıktıları</h3>
+                                    <h3><i class="fas fa-clipboard-list"></i> Biçimlendirici Değerlendirme Çıktıları</h3>
                                     <ul>
-                                        <li><strong>Süreç Puanı:</strong> 10 görevdeki ilk deneme başarısı ve tamamlama hızı.</li>
-                                        <li><strong>Değerlendirme Formu:</strong> Öğrencilerin oyunu ve kendi öğrenmesini değerlendirdiği son adım formu.</li>
-                                        <li><strong>Modern Soru Atlası:</strong> E-Tablolar'dan beslenen ek konu tarama soruları.</li>
+                                        <li><strong>Süreç Performansı:</strong> Görev tamamlama oranı ve ilk deneme doğruluğu.</li>
+                                        <li><strong>Değerlendirme Formu:</strong> Öğrencilerin kendi öğrenme sürecini değerlendirdiği son adım formu.</li>
+                                        <li><strong>Modern Soru Atlası:</strong> Google E-Tablolar'dan beslenen ek konu tarama soruları.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                badge: 'Millî Eğitim Akademisi · Coğrafya Öğretmenliği Temel Eğitim Programı',
+                title: 'Coğrafya Temel Eğitim Programı',
+                subtitle: '1., 2. ve 4. Dönem Coğrafya Temel Eğitim ders tanımlama formlarının kapsamı, öğrenme çıktıları, haftalık konu dağılımları ve öğretim tasarımına yansımaları.',
+                steps: [
+                    {
+                        num: '1. Adım',
+                        name: 'Program Genel Yapısı',
+                        icon: 'fa-university',
+                        html: `
+                            <div class="card-box">
+                                <h3><i class="fas fa-book"></i> Coğrafya Temel Eğitim Programı Dersleri (1., 2. ve 4. Dönem)</h3>
+                                <div class="table-scroll">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Dönem</th>
+                                                <th>Dersin Adı</th>
+                                                <th>Saat (T+U)</th>
+                                                <th>Temel Odak</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>1. Dönem</strong></td>
+                                                <td>Coğrafya Öğretim Yöntemleri</td>
+                                                <td>30 saat (2+1)</td>
+                                                <td>5E/7E, PDÖ, iş birlikli öğrenme, kavram öğretimi, gezi-gözlem ve mikro öğretim</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>1. Dönem</strong></td>
+                                                <td>Coğrafya Bilimi ve Türk Coğrafyasının Kurumsal Gelişimi</td>
+                                                <td>30 saat (2+1)</td>
+                                                <td>Coğrafi düşüncenin tarihsel gelişimi, Piri Reis, Kâtip Çelebi, 1941 I. Coğrafya Kongresi ve millî coğrafya bilinci</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>2. Dönem</strong></td>
+                                                <td>TYMM Coğrafya Dersi Öğretim Programı Okuryazarlığı</td>
+                                                <td>30 saat (2+1)</td>
+                                                <td>Maarif Modeli kavramsal/alan becerileri, öğrenme yaşantısı ve öğrenme kanıtları tasarımı</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>2. Dönem</strong></td>
+                                                <td>Coğrafya Eğitiminde CBS Kullanımı</td>
+                                                <td>30 saat (2+1)</td>
+                                                <td>Coğrafi veri yapıları, projeksiyonlar, mekânsal analiz, arazi çalışmaları ve CBS tabanlı materyal geliştirme</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>4. Dönem</strong></td>
+                                                <td>Coğrafya Eğitiminde Etkinlik Geliştirme</td>
+                                                <td>30 saat (2+1)</td>
+                                                <td>Oyunlaştırma, eğitsel oyunlar, basit araçlarla materyal, STEAM, Web 2.0 ve dijital harita etkinlikleri</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>4. Dönem</strong></td>
+                                                <td>Coğrafya Eğitiminde Geliştirici (Biçimlendirici) Değerlendirme</td>
+                                                <td>30 saat (2+1)</td>
+                                                <td>Dereceli puanlama anahtarı, kontrol listesi, öz/akran değerlendirme, ürün dosyası ve düzenli geri bildirim</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '2. Adım',
+                        name: '1. Dönem Dersleri',
+                        icon: 'fa-chalkboard-teacher',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-sitemap"></i> Coğrafya Öğretim Yöntemleri</h3>
+                                    <p><strong>Amaç:</strong> Coğrafya disiplininin doğasına ve öğretim programlarına uygun yöntem, teknik ve stratejileri teorik ve uygulamalı olarak kazandırmak.</p>
+                                    <h4>10 Haftalık Konu Dağılımı</h4>
+                                    <ul>
+                                        <li><strong>H1:</strong> Yapılandırmacı Ders İşleme Modelleri: 5E ve 7E Modeli</li>
+                                        <li><strong>H2:</strong> Sunuş Yolu ve Anlatım Tekniğinde Zenginleştirme (Analoji/Metafor)</li>
+                                        <li><strong>H3:</strong> Probleme Dayalı Öğrenme (PDÖ) ve Örnek Olay Yöntemi</li>
+                                        <li><strong>H4:</strong> Sınıf Dışı Öğretim: Gözlem ve Sanal Saha Çalışmaları</li>
+                                        <li><strong>H5:</strong> Görsel Materyal Kullanımı ve Harita Okuryazarlığı Teknikleri</li>
+                                        <li><strong>H6:</strong> Teknoloji Destekli Öğretim Yöntemleri</li>
+                                        <li><strong>H7–H9:</strong> İş Birlikli Öğrenme, Kavram Öğretimi, Tartışma ve Argümantasyon</li>
+                                        <li><strong>H10:</strong> Mikro Öğretim Uygulamaları</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-landmark"></i> Coğrafya Bilimi ve Türk Coğrafyasının Gelişimi</h3>
+                                    <p><strong>Amaç:</strong> Coğrafi düşüncenin gelişimini incelemek, Türk coğrafya geleneğini kavramak ve millî coğrafya bilinci ile mekân algısı arasında bağ kurmak.</p>
+                                    <h4>10 Haftalık Konu Dağılımı</h4>
+                                    <ul>
+                                        <li><strong>H1–H2:</strong> Coğrafi Düşüncenin Antik–Klasik ve Modern Dönem Gelişimi</li>
+                                        <li><strong>H3–H5:</strong> Piri Reis, Kâtip Çelebi ve Türk İslam Coğrafyası Ekolleri</li>
+                                        <li><strong>H6–H7:</strong> Modern Dönemde Kurumsallaşma ve Geniş Coğrafya (Vatan Sınırları)</li>
+                                        <li><strong>H8:</strong> Türk Coğrafyası ve 1941 I. Coğrafya Kongresi</li>
+                                        <li><strong>H9:</strong> Bölgeler: Millî Sınırlar, İsimlendirme ve Yer Adları</li>
+                                        <li><strong>H10:</strong> Görselleştirme ve Analiz: Millî Sınırlardan Mekânsal Analizlere</li>
                                     </ul>
                                 </div>
                             </div>
                         `
                     },
                     {
-                        num: '6. Adım',
-                        name: 'Soru-Cevap Hazırlığı',
-                        duration: '2 dk',
-                        icon: 'fa-comments',
-                        note: '"Oyunlaştırma dersin akademik ciddiyetini azaltmaz; aksine Dijital Öğretmen Yeterlikleri ile hizalandığında ölçülebilir, kapsayıcı ve yüksek katılımlı bir öğrenme ortamı üretir" diyerek kapatın.',
+                        num: '3. Adım',
+                        name: '2. Dönem Dersleri',
+                        icon: 'fa-globe',
                         html: `
                             <div class="grid-2">
-                                <div class="card-box">
-                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 1</h3>
-                                    <p><strong>"Oyunlaştırma öğrencileri sadece puana odaklayıp konunun özünden uzaklaştırır mı?"</strong></p>
-                                    <p><strong>Yanıt Çerçevesi:</strong> Her görev doğrudan 2. Ünite izohips kazanımına (vadi–sırt ayrımı, eküidistans, eğim, profil) bağlandığı ve sonunda Karargâh verisi üzerinden sınıfça tartışma yapıldığı için puan yalnızca süreci başlatan bir kıvılcımdır.</p>
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-book-reader"></i> TYMM Coğrafya Öğretim Programı Okuryazarlığı</h3>
+                                    <p><strong>Amaç:</strong> Türkiye Yüzyılı Maarif Modeli (TYMM) Coğrafya Dersi Öğretim Programı'nı bütüncül biçimde analiz etme ve uygulamaya dönüştürme yeterliği kazandırmak.</p>
+                                    <h4>10 Haftalık Konu Dağılımı</h4>
+                                    <ul>
+                                        <li><strong>H1–H2:</strong> TYMM Temel Yaklaşımı, Özel Amaçlar, Kavramsal/Alan Becerileri ve Eğilimler</li>
+                                        <li><strong>H3–H4:</strong> Ünite/Tema/Öğrenme Alanları, İçerik Çerçeveleri ve Öğrenme Yaşantısı</li>
+                                        <li><strong>H5–H6:</strong> Programlar Arası Bileşenler ve Disiplinler Arası İlişkiler</li>
+                                        <li><strong>H7–H8:</strong> Öğrenme Kanıtları (Ölçme ve Değerlendirme) Yaklaşımı ve Araç Tasarımı</li>
+                                        <li><strong>H9–H10:</strong> Örnek Öğrenme-Öğretme Yaşantıları ve Program Dışı Etkinlikler</li>
+                                    </ul>
                                 </div>
                                 <div class="card-box">
-                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 2</h3>
-                                    <p><strong>"Bireysel tablet/telefon olmayan sınıfta bu oyunu nasıl uygularsınız?"</strong></p>
-                                    <p><strong>Yanıt Çerçevesi:</strong> Etkileşimli tahtada takımlar sırayla saha ajanı olarak tahtaya çıkıp harita görevini çözer; ev ödevi/pekiştirme kısmında ise öğrenciler kendi cihazlarından veya MEBİ üzerinden devam eder.</p>
+                                    <h3><i class="fas fa-layer-group"></i> Coğrafya Eğitiminde CBS Kullanımı</h3>
+                                    <p><strong>Amaç:</strong> Coğrafi Bilgi Sistemleri (CBS) teknolojisinin temel prensiplerini, mekânsal analiz yaklaşımlarını ve coğrafya eğitimindeki uygulamalarını kazandırmak.</p>
+                                    <h4>10 Haftalık Konu Dağılımı</h4>
+                                    <ul>
+                                        <li><strong>H1–H3:</strong> Coğrafi Veri Türleri/Yapıları, Veri Toplama, Koordinat ve Projeksiyonlar</li>
+                                        <li><strong>H4:</strong> Tematik Harita Tasarımı ve Mekânsal Analiz Temelleri</li>
+                                        <li><strong>H5–H6:</strong> CBS ile Fiziki ve Beşerî Coğrafya Konularının Öğretimi</li>
+                                        <li><strong>H7:</strong> <strong>CBS Tabanlı Ders Materyali Geliştirme</strong></li>
+                                        <li><strong>H8–H10:</strong> Arazi Çalışmalarında CBS, Proje Tabanlı Öğrenme ve Değerlendirme</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '4. Adım',
+                        name: '4. Dönem Dersleri',
+                        icon: 'fa-puzzle-piece',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-gamepad"></i> Coğrafya Eğitiminde Etkinlik Geliştirme</h3>
+                                    <p><strong>Amaç:</strong> Öğrenme hedeflerine uygun oyun, dijital materyal, STEAM ve uygulama temelli öğretim tasarımları geliştirme becerisi kazandırmak.</p>
+                                    <h4>10 Haftalık Konu Dağılımı</h4>
+                                    <ul>
+                                        <li><strong>H1–H3:</strong> Güncel Yaklaşımlar, Harita Okuryazarlığı, Yer Temelli Etkinlik ve Basit Araçlarla Materyal</li>
+                                        <li><strong>H4–H5:</strong> Eğitsel Coğrafya Oyunları ve Keşif Temelli Oyunlaştırma Uygulamaları</li>
+                                        <li><strong>H6–H8:</strong> STEAM Etkinlikleri, Dijital Haritalar, GPS Destekli Mobil Öğrenme ve Web 2.0</li>
+                                        <li><strong>H9:</strong> TÜBİTAK, TEKNOFEST ve MEB Robot Yarışması Odaklı Çevre/İklim Projeleri</li>
+                                        <li><strong>H10:</strong> <strong>Oyunlaştırma, Etkinlik ve Dijital Araçlarla Coğrafya Dersi Tasarımı</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-clipboard-check"></i> Geliştirici (Biçimlendirici) Değerlendirme</h3>
+                                    <p><strong>Amaç:</strong> Öğrenci gelişimini kesitsel ve boylamsal olarak izleyip öğrenme sürecini esnek biçimde düzenlemeye yönelik biçimlendirici değerlendirme araçları tasarlamak.</p>
+                                    <h4>10 Haftalık Konu Dağılımı</h4>
+                                    <ul>
+                                        <li><strong>H1–H2:</strong> Coğrafya Eğitiminde Ölçme, Okul ve Sınıf Tabanlı Biçimlendirici Değerlendirme</li>
+                                        <li><strong>H3–H5:</strong> Çalışma Yaprağı, Rubrik, Kontrol Listesi, Gözlem Formu, Öz/Akran Değerlendirme, Kavram Haritası ve Ürün Dosyası</li>
+                                        <li><strong>H6–H8:</strong> Öğrenme Çıktısı Analizi, Değerlendirme Aracı ve Etkinliği Tasarlama</li>
+                                        <li><strong>H9–H10:</strong> Tasarlanan Araçların Değerlendirilmesi ve Paydaşlarla Etkileşim</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '5. Adım',
+                        name: 'Program–Uygulama İlişkisi',
+                        icon: 'fa-project-diagram',
+                        html: `
+                            <div class="card-box">
+                                <h3><i class="fas fa-link"></i> Temel Eğitim Derslerinin Sunulan Örnek Uygulamalara Yansıması</h3>
+                                <div class="table-scroll">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Temel Eğitim Dersi</th>
+                                                <th>Öne Çıkan Yaklaşım</th>
+                                                <th>Geliştirilen Somut Uygulama (Bu Sunumdaki Karşılığı)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Coğrafya Öğretim Yöntemleri (1. Dönem)</strong></td>
+                                                <td>5E / 7E, PDÖ, İş Birlikli Öğrenme</td>
+                                                <td>9. Sınıf 6. Ünite Bergama Devlet Hastanesi yer seçimi 5E/7E ders planı ve istasyon çalışması</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>TYMM Program Okuryazarlığı (2. Dönem)</strong></td>
+                                                <td>Kavramsal/Alan Becerileri, Öğrenme Kanıtları</td>
+                                                <td>COĞ.10.6.3, SBAB10.1–10.2, OB2–OB4 ve Duyarlılık/Sorumluluk değerlerinin ders akışına işlenmesi</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Coğrafya Eğitiminde CBS (2. Dönem)</strong></td>
+                                                <td>Katman Mantığı, Mekânsal Analiz</td>
+                                                <td>MSA CBS Laboratuvarı (TOC, Tampon, Kesişim, Koroplet) + GEE Bergama Sel, NDVI ve Zemin haritaları</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Etkinlik Geliştirme (4. Dönem)</strong></td>
+                                                <td>Oyunlaştırma, STEAM, Dijital Harita</td>
+                                                <td>İzohips Operasyonu, Dijital Kaçış Odası, Bergama 2050 (TÜBİTAK 4007) ve EBA Ölçek modülü</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Biçimlendirici Değerlendirme (4. Dönem)</strong></td>
+                                                <td>Rubrik, Öz Değerlendirme, Anlık Dönüt</td>
+                                                <td>Mentimeter Isı Haritası, Google Formlar Öz Değerlendirme (40p) ve Karargâh Paneli analitiği</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         `
@@ -1438,52 +1542,7 @@
         let currentStep = 0;
         let currentDemo = 0;
 
-        // SAYAÇ DURUMU
-        let totalSeconds = 30 * 60;
-        let timerInterval = null;
-
-        const timerDisplay = document.getElementById('timerDisplay');
-        const timerBox = document.getElementById('timerBox');
-        const timerToggle = document.getElementById('timerToggle');
-
-        function renderTimer() {
-            const m = Math.floor(totalSeconds / 60);
-            const s = totalSeconds % 60;
-            timerDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-            timerBox.classList.remove('warn', 'danger');
-            if (totalSeconds <= 120) timerBox.classList.add('danger');
-            else if (totalSeconds <= 300) timerBox.classList.add('warn');
-        }
-
-        timerToggle.addEventListener('click', () => {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-                timerToggle.innerHTML = '<i class="fas fa-play"></i>';
-            } else {
-                timerToggle.innerHTML = '<i class="fas fa-pause"></i>';
-                timerInterval = setInterval(() => {
-                    if (totalSeconds > 0) {
-                        totalSeconds--;
-                        renderTimer();
-                    } else {
-                        clearInterval(timerInterval);
-                        timerInterval = null;
-                        timerToggle.innerHTML = '<i class="fas fa-play"></i>';
-                    }
-                }, 1000);
-            }
-        });
-
-        document.getElementById('timerReset').addEventListener('click', () => {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            totalSeconds = 30 * 60;
-            timerToggle.innerHTML = '<i class="fas fa-play"></i>';
-            renderTimer();
-        });
-
-        // TEMA & TAM EKRAN & İPUÇLARI
+        // TEMA & TAM EKRAN
         const savedTheme = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
         const themeToggle = document.getElementById('themeToggle');
@@ -1496,17 +1555,14 @@
             themeToggle.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
         });
 
-        const notesToggle = document.getElementById('notesToggle');
-        notesToggle.addEventListener('click', () => {
-            const hidden = document.body.classList.toggle('hide-notes');
-            notesToggle.classList.toggle('active-toggle', !hidden);
-        });
-
         document.getElementById('fullscreenToggle').addEventListener('click', () => {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {});
+            const docEl = document.documentElement;
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
+                else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
             } else {
-                document.exitFullscreen().catch(() => {});
+                if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
             }
         });
 
@@ -1514,6 +1570,10 @@
         const lightbox = document.getElementById('imgLightbox');
         const lightboxImg = document.getElementById('lightboxImg');
         lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+        document.getElementById('lightboxClose').addEventListener('click', e => {
+            e.stopPropagation();
+            lightbox.classList.remove('open');
+        });
 
         function bindZoomables() {
             document.querySelectorAll('.zoomable').forEach(img => {
@@ -1540,12 +1600,11 @@
                     <h1>${topic.title}</h1>
                     <p>${topic.subtitle}</p>
                 </div>
-                <div class="ek1-chip">${topic.ek1}</div>
             `;
 
             document.getElementById('stepNav').innerHTML = topic.steps.map((st, idx) => `
                 <button type="button" class="step-tab ${idx === currentStep ? 'active' : ''}" data-step="${idx}">
-                    <span class="step-num">${st.num} · ${st.duration}</span>
+                    <span class="step-num">${st.num}</span>
                     <span class="step-name">${st.name}</span>
                 </button>
             `).join('');
@@ -1571,8 +1630,8 @@
                 if (activeDemo.type === 'gallery-topic1') {
                     stageContent = `
                         <div class="card-box">
-                            <h3><i class="fas fa-hospital-alt"></i> Bergama Devlet Hastanesi Yer Seçimi &amp; Farklılaştırma Materyalleri</h3>
-                            <p>Keşfetme aşamasında gruplara dağıtılan ızgaralı Bergama İzohips Haritası (Fay hattı + Vadi tabanı + İzohips sıklığı) ve destekleme için tonlanmış çalışma kâğıdı. <em>(Büyütmek için görsellere tıklayın.)</em></p>
+                            <h3><i class="fas fa-hospital-alt"></i> Bergama Devlet Hastanesi Yer Seçimi ve Farklılaştırma Materyalleri</h3>
+                            <p>Keşfetme aşamasında gruplara dağıtılan izgaralı Bergama İzohips Haritası (fay hattı, vadi tabanı ve izohips sıklığı) ile destekleme için tonlanmış çalışma kâğıdı. <em>(Büyütmek için görsellere dokunun.)</em></p>
                             <div class="demo-gallery">
                                 <figure class="gallery-card">
                                     <img src="img/hastane-izohips.png" alt="Bergama Devlet Hastanesi İzohips Haritası" class="zoomable">
@@ -1580,7 +1639,7 @@
                                 </figure>
                                 <figure class="gallery-card">
                                     <img src="img/farklilastirilmis.png" alt="Farklılaştırılmış Destekleme Haritası" class="zoomable">
-                                    <figcaption>2. Farklılaştırma: Görsel İskelet (Tonlanmış Harita)</figcaption>
+                                    <figcaption>2. Farklılaştırma: Yönlendirilmiş Çalışma Haritası</figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -1594,7 +1653,7 @@
                                     <p style="font-size:0.94rem;">Türkiye Yüzyılı Maarif Modeli uyumlu Web CBS ortamı: <strong>Katman Yönetimi (TOC)</strong>, <strong>Mekânsal Analizler</strong>, <strong>Tampon (Buffer)</strong>, <strong>Kesişim</strong> ve <strong>Koroplet Harita Motoru</strong>.</p>
                                 </div>
                                 <a class="launch-btn" href="${activeDemo.url}" target="_blank" rel="noopener noreferrer">
-                                    <i class="fas fa-external-link-alt"></i> CBS Laboratuvarını Canlı Aç
+                                    <i class="fas fa-external-link-alt"></i> CBS Laboratuvarını Aç
                                 </a>
                             </div>
                             <div class="grid-3">
@@ -1603,7 +1662,7 @@
                                     <p>Fay, akarsu, yol ve yerleşim katmanlarını canlı açıp kapatarak mekânsal ilişki kurma.</p>
                                 </div>
                                 <div class="card-box" style="background:var(--surface);">
-                                    <h3><i class="fas fa-bullseye"></i> Tampon &amp; Kesişim</h3>
+                                    <h3><i class="fas fa-bullseye"></i> Tampon ve Kesişim</h3>
                                     <p>Tehlike hatlarına güvenlik tamponu oluşturup risk altındaki alanları kesişimle saptama.</p>
                                 </div>
                                 <div class="card-box" style="background:var(--surface);">
@@ -1611,7 +1670,6 @@
                                     <p>Bölgesel verileri renk gradyanlarıyla sınıflandırıp dağılış analizi yapma.</p>
                                 </div>
                             </div>
-                            <p style="font-size:0.82rem; color:var(--muted);"><i class="fas fa-info-circle"></i> Güvenlik başlığı (<code>SAMEORIGIN</code>) nedeniyle platform en iyi deneyim için yeni sekmede tam ekran açılır; Bergama Sel, NDVI ve Zemin analizlerini hemen yukarıdaki diğer sekmelerden sayfa içinde canlı gösterebilirsiniz.</p>
                         </div>
                     `;
                 } else if (activeDemo.type === 'launch-game') {
@@ -1619,7 +1677,7 @@
                         <div class="launch-card">
                             <div class="launch-header">
                                 <div>
-                                    <h3 style="color:var(--navy); font-size:1.2rem; margin-bottom:6px;"><i class="fas fa-gamepad"></i> Modern Soru Atlası — Oyunlaştırma &amp; Dijital Kaçış Odası Ekosistemi</h3>
+                                    <h3 style="color:var(--navy); font-size:1.2rem; margin-bottom:6px;"><i class="fas fa-gamepad"></i> Modern Soru Atlası — Oyunlaştırma ve Dijital Kaçış Odası</h3>
                                     <p style="font-size:0.94rem;">Türkiye Yüzyılı Maarif Modeli coğrafya müfredatına uyumlu; <strong>İzohips Operasyonu</strong>, <strong>Dijital Kaçış Odaları</strong>, <strong>9–12. Sınıf Oyunları</strong> ve canlı <strong>Karargâh Paneli</strong>.</p>
                                 </div>
                                 <div style="display:flex; flex-wrap:wrap; gap:10px;">
@@ -1644,7 +1702,7 @@
                                 <div class="card-box" style="background:var(--surface); display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
                                     <div>
                                         <h3><i class="fas fa-door-open"></i> Kaçış Oyunları Kataloğu</h3>
-                                        <p>Öğrencilerin coğrafi ipuçları ve şifreleri çözerek ilerlediği dijital kaçış odası (escape room) senaryoları.</p>
+                                        <p>Öğrencilerin coğrafi ipuçları ve şifreleri çözerek ilerlediği dijital kaçış odası senaryoları.</p>
                                     </div>
                                     <a class="open-ext" style="margin-left:0; justify-content:center;" href="${activeDemo.kacisUrl}" target="_blank" rel="noopener noreferrer">
                                         <i class="fas fa-external-link-alt"></i> Kaçış Odasını Aç
@@ -1663,7 +1721,7 @@
                             <div class="demo-gallery">
                                 <figure class="gallery-card">
                                     <img src="../assets/slayt/1oyun_girisi.jpg" alt="Oyun Giriş Ekranı" class="zoomable">
-                                    <figcaption>Oyun Giriş &amp; Saha Ajanı Brifingi</figcaption>
+                                    <figcaption>Oyun Giriş ve Saha Görevi Brifingi</figcaption>
                                 </figure>
                                 <figure class="gallery-card">
                                     <img src="../assets/slayt/2oyun_soru.jpg" alt="Oyun Soru Ekranı" class="zoomable">
@@ -1692,7 +1750,7 @@
                     <div class="demo-switcher">
                         ${demoButtons}
                         <a class="open-ext" href="${activeDemo.ext}" target="_blank" rel="noopener noreferrer">
-                            <i class="fas fa-external-link-alt"></i> Detay Sayfasını Aç
+                            <i class="fas fa-external-link-alt"></i> Tam Sayfada Aç
                         </a>
                     </div>
                     ${stageContent}
@@ -1705,27 +1763,20 @@
                 <div>
                     <div class="slide-header">
                         <h2><i class="fas ${step.icon}" style="color: var(--green);"></i> ${step.num}: ${step.name}</h2>
-                        <span class="duration-tag"><i class="far fa-clock"></i> Önerilen Süre: ${step.duration}</span>
                     </div>
                     ${bodyHtml}
                 </div>
 
-                <div style="display:flex; flex-direction:column; gap:14px;">
-                    <div class="speaker-note">
-                        <i class="fas fa-lightbulb"></i>
-                        <div><strong>Sunum İpucu:</strong> ${step.note}</div>
-                    </div>
-                    <div class="slide-footer">
-                        <button type="button" class="nav-step-btn secondary" id="prevStepBtn" ${currentStep === 0 ? 'disabled' : ''}>
-                            <i class="fas fa-arrow-left"></i> Önceki Adım
-                        </button>
-                        <span style="font-size: 0.85rem; color: var(--muted); font-weight: 600;">
-                            Adım ${currentStep + 1} / ${topic.steps.length} · Klavye: &larr; / &rarr;
-                        </span>
-                        <button type="button" class="nav-step-btn" id="nextStepBtn" ${currentStep === topic.steps.length - 1 ? 'disabled' : ''}>
-                            Sonraki Adım <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
+                <div class="slide-footer">
+                    <button type="button" class="nav-step-btn secondary" id="prevStepBtn" ${currentStep === 0 ? 'disabled' : ''}>
+                        <i class="fas fa-arrow-left"></i> Önceki Adım
+                    </button>
+                    <span style="font-size: 0.86rem; color: var(--muted); font-weight: 600;">
+                        Adım ${currentStep + 1} / ${topic.steps.length}
+                    </span>
+                    <button type="button" class="nav-step-btn" id="nextStepBtn" ${currentStep === topic.steps.length - 1 ? 'disabled' : ''}>
+                        Sonraki Adım <i class="fas fa-arrow-right"></i>
+                    </button>
                 </div>
             `;
 
@@ -1777,7 +1828,7 @@
                 currentStep--;
                 currentDemo = 0;
                 renderAll();
-            } else if (['1', '2', '3'].includes(e.key) && !e.ctrlKey && !e.metaKey) {
+            } else if (['1', '2', '3', '4'].includes(e.key) && !e.ctrlKey && !e.metaKey) {
                 currentTopic = Number(e.key) - 1;
                 currentStep = 0;
                 currentDemo = 0;
@@ -1785,7 +1836,6 @@
             }
         });
 
-        renderTimer();
         renderAll();
     </script>
 </body>
