@@ -401,6 +401,22 @@
             border-bottom: none;
         }
 
+        /* SARI MARKER KALEM (FOSFORLU VURGU) EFEKTİ */
+        .marker-hl {
+            background: linear-gradient(104deg, rgba(255, 240, 60, 0) 0.8%, rgba(255, 235, 59, 0.88) 2.2%, rgba(255, 235, 59, 0.68) 6%, rgba(255, 235, 59, 0.82) 93%, rgba(255, 235, 59, 0.48) 96.5%, rgba(255, 240, 60, 0) 98.5%);
+            padding: 2px 7px;
+            border-radius: 5px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            color: #111827;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .marker-hl {
+            background: linear-gradient(104deg, rgba(250, 204, 21, 0) 0.8%, rgba(250, 204, 21, 0.92) 2.2%, rgba(250, 204, 21, 0.78) 93%, rgba(250, 204, 21, 0) 98.5%);
+            color: #0b1324;
+        }
+
         /* CANLI DEMO SEÇİCİ VE SAHNE */
         .demo-switcher {
             display: flex;
@@ -1331,6 +1347,7 @@
                         html: `
                             <div class="card-box">
                                 <h3><i class="fas fa-book"></i> Coğrafya Temel Eğitim Programı Dersleri (1., 2. ve 4. Dönem)</h3>
+                                <p style="margin-bottom: 10px;"><span class="marker-hl">Sarı marker ile işaretli konular</span>, aktif olarak dijital materyal ve sınıf içi uygulama geliştirilen çalışma alanlarını gösterir.</p>
                                 <div class="table-scroll">
                                     <table class="data-table">
                                         <thead>
@@ -1344,9 +1361,9 @@
                                         <tbody>
                                             <tr>
                                                 <td><strong>1. Dönem</strong></td>
-                                                <td>Coğrafya Öğretim Yöntemleri</td>
+                                                <td><span class="marker-hl">Coğrafya Öğretim Yöntemleri</span></td>
                                                 <td>30 saat (2+1)</td>
-                                                <td>5E/7E, PDÖ, iş birlikli öğrenme, kavram öğretimi, gezi-gözlem ve mikro öğretim</td>
+                                                <td><span class="marker-hl">5E/7E</span>, PDÖ, iş birlikli öğrenme, <span class="marker-hl">görsel materyal/harita okuryazarlığı, teknoloji destekli öğretim</span></td>
                                             </tr>
                                             <tr>
                                                 <td><strong>1. Dönem</strong></td>
@@ -1356,27 +1373,27 @@
                                             </tr>
                                             <tr>
                                                 <td><strong>2. Dönem</strong></td>
-                                                <td>TYMM Coğrafya Dersi Öğretim Programı Okuryazarlığı</td>
+                                                <td><span class="marker-hl">TYMM Coğrafya Dersi Öğretim Programı Okuryazarlığı</span></td>
                                                 <td>30 saat (2+1)</td>
-                                                <td>Maarif Modeli kavramsal/alan becerileri, öğrenme yaşantısı ve öğrenme kanıtları tasarımı</td>
+                                                <td><span class="marker-hl">Maarif Modeli kavramsal/alan becerileri, öğrenme yaşantısı ve öğrenme kanıtları tasarımı</span></td>
                                             </tr>
                                             <tr>
                                                 <td><strong>2. Dönem</strong></td>
-                                                <td>Coğrafya Eğitiminde CBS Kullanımı</td>
+                                                <td><span class="marker-hl">Coğrafya Eğitiminde CBS Kullanımı</span></td>
                                                 <td>30 saat (2+1)</td>
-                                                <td>Coğrafi veri yapıları, projeksiyonlar, mekânsal analiz, arazi çalışmaları ve CBS tabanlı materyal geliştirme</td>
+                                                <td><span class="marker-hl">Coğrafi veri yapıları, projeksiyonlar, mekânsal analiz, arazi çalışmaları ve CBS tabanlı materyal geliştirme</span></td>
                                             </tr>
                                             <tr>
                                                 <td><strong>4. Dönem</strong></td>
-                                                <td>Coğrafya Eğitiminde Etkinlik Geliştirme</td>
+                                                <td><span class="marker-hl">Coğrafya Eğitiminde Etkinlik Geliştirme</span></td>
                                                 <td>30 saat (2+1)</td>
-                                                <td>Oyunlaştırma, eğitsel oyunlar, basit araçlarla materyal, STEAM, Web 2.0 ve dijital harita etkinlikleri</td>
+                                                <td><span class="marker-hl">Oyunlaştırma, eğitsel oyunlar</span>, basit araçlarla materyal, <span class="marker-hl">STEAM, Web 2.0 ve dijital harita etkinlikleri</span></td>
                                             </tr>
                                             <tr>
                                                 <td><strong>4. Dönem</strong></td>
-                                                <td>Coğrafya Eğitiminde Geliştirici (Biçimlendirici) Değerlendirme</td>
+                                                <td><span class="marker-hl">Coğrafya Eğitiminde Geliştirici (Biçimlendirici) Değerlendirme</span></td>
                                                 <td>30 saat (2+1)</td>
-                                                <td>Dereceli puanlama anahtarı, kontrol listesi, öz/akran değerlendirme, ürün dosyası ve düzenli geri bildirim</td>
+                                                <td><span class="marker-hl">Dereceli puanlama anahtarı, kontrol listesi, öz/akran değerlendirme</span>, ürün dosyası ve <span class="marker-hl">düzenli geri bildirim</span></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -1395,12 +1412,12 @@
                                     <p><strong>Amaç:</strong> Coğrafya disiplininin doğasına ve öğretim programlarına uygun yöntem, teknik ve stratejileri teorik ve uygulamalı olarak kazandırmak.</p>
                                     <h4>10 Haftalık Konu Dağılımı</h4>
                                     <ul>
-                                        <li><strong>H1:</strong> Yapılandırmacı Ders İşleme Modelleri: 5E ve 7E Modeli</li>
+                                        <li><span class="marker-hl"><strong>H1:</strong> Yapılandırmacı Ders İşleme Modelleri: 5E ve 7E Modeli</span></li>
                                         <li><strong>H2:</strong> Sunuş Yolu ve Anlatım Tekniğinde Zenginleştirme (Analoji/Metafor)</li>
                                         <li><strong>H3:</strong> Probleme Dayalı Öğrenme (PDÖ) ve Örnek Olay Yöntemi</li>
                                         <li><strong>H4:</strong> Sınıf Dışı Öğretim: Gözlem ve Sanal Saha Çalışmaları</li>
-                                        <li><strong>H5:</strong> Görsel Materyal Kullanımı ve Harita Okuryazarlığı Teknikleri</li>
-                                        <li><strong>H6:</strong> Teknoloji Destekli Öğretim Yöntemleri</li>
+                                        <li><span class="marker-hl"><strong>H5:</strong> Görsel Materyal Kullanımı ve Harita Okuryazarlığı Teknikleri</span></li>
+                                        <li><span class="marker-hl"><strong>H6:</strong> Teknoloji Destekli Öğretim Yöntemleri</span></li>
                                         <li><strong>H7–H9:</strong> İş Birlikli Öğrenme, Kavram Öğretimi, Tartışma ve Argümantasyon</li>
                                         <li><strong>H10:</strong> Mikro Öğretim Uygulamaları</li>
                                     </ul>
@@ -1432,11 +1449,12 @@
                                     <p><strong>Amaç:</strong> Türkiye Yüzyılı Maarif Modeli (TYMM) Coğrafya Dersi Öğretim Programı'nı bütüncül biçimde analiz etme ve uygulamaya dönüştürme yeterliği kazandırmak.</p>
                                     <h4>10 Haftalık Konu Dağılımı</h4>
                                     <ul>
-                                        <li><strong>H1–H2:</strong> TYMM Temel Yaklaşımı, Özel Amaçlar, Kavramsal/Alan Becerileri ve Eğilimler</li>
+                                        <li><span class="marker-hl"><strong>H1–H2:</strong> TYMM Temel Yaklaşımı, Özel Amaçlar, Kavramsal/Alan Becerileri ve Eğilimler</span></li>
                                         <li><strong>H3–H4:</strong> Ünite/Tema/Öğrenme Alanları, İçerik Çerçeveleri ve Öğrenme Yaşantısı</li>
                                         <li><strong>H5–H6:</strong> Programlar Arası Bileşenler ve Disiplinler Arası İlişkiler</li>
-                                        <li><strong>H7–H8:</strong> Öğrenme Kanıtları (Ölçme ve Değerlendirme) Yaklaşımı ve Araç Tasarımı</li>
-                                        <li><strong>H9–H10:</strong> Örnek Öğrenme-Öğretme Yaşantıları ve Program Dışı Etkinlikler</li>
+                                        <li><span class="marker-hl"><strong>H7–H8:</strong> Öğrenme Kanıtları (Ölçme ve Değerlendirme) Yaklaşımı ve Araç Tasarımı</span></li>
+                                        <li><span class="marker-hl"><strong>H9:</strong> Örnek Öğrenme-Öğretme Yaşantıları Oluşturma Uygulamaları</span></li>
+                                        <li><strong>H10:</strong> Coğrafya Dersinde Program Dışı Etkinlikler</li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
@@ -1444,11 +1462,13 @@
                                     <p><strong>Amaç:</strong> Coğrafi Bilgi Sistemleri (CBS) teknolojisinin temel prensiplerini, mekânsal analiz yaklaşımlarını ve coğrafya eğitimindeki uygulamalarını kazandırmak.</p>
                                     <h4>10 Haftalık Konu Dağılımı</h4>
                                     <ul>
-                                        <li><strong>H1–H3:</strong> Coğrafi Veri Türleri/Yapıları, Veri Toplama, Koordinat ve Projeksiyonlar</li>
-                                        <li><strong>H4:</strong> Tematik Harita Tasarımı ve Mekânsal Analiz Temelleri</li>
-                                        <li><strong>H5–H6:</strong> CBS ile Fiziki ve Beşerî Coğrafya Konularının Öğretimi</li>
-                                        <li><strong>H7:</strong> <strong>CBS Tabanlı Ders Materyali Geliştirme</strong></li>
-                                        <li><strong>H8–H10:</strong> Arazi Çalışmalarında CBS, Proje Tabanlı Öğrenme ve Değerlendirme</li>
+                                        <li><span class="marker-hl"><strong>H1:</strong> Coğrafi Veri Türleri ve Veri Yapıları</span></li>
+                                        <li><span class="marker-hl"><strong>H2:</strong> CBS Yazılımları ile Coğrafi Veri Toplama ve Düzenleme</span></li>
+                                        <li><span class="marker-hl"><strong>H3:</strong> Koordinat Sistemleri ve Projeksiyonlar</span></li>
+                                        <li><span class="marker-hl"><strong>H4:</strong> Tematik Harita Tasarımı ve Mekânsal Analiz Temelleri</span></li>
+                                        <li><span class="marker-hl"><strong>H5–H6:</strong> CBS ile Fiziki ve Beşerî Coğrafya Konularının Öğretimi</span></li>
+                                        <li><span class="marker-hl"><strong>H7:</strong> CBS Tabanlı Ders Materyali Geliştirme</span></li>
+                                        <li><span class="marker-hl"><strong>H8–H10:</strong> Arazi Çalışmalarında CBS, Proje Tabanlı Öğrenme ve Sunum/Değerlendirme</span></li>
                                     </ul>
                                 </div>
                             </div>
@@ -1466,10 +1486,10 @@
                                     <h4>10 Haftalık Konu Dağılımı</h4>
                                     <ul>
                                         <li><strong>H1–H3:</strong> Güncel Yaklaşımlar, Harita Okuryazarlığı, Yer Temelli Etkinlik ve Basit Araçlarla Materyal</li>
-                                        <li><strong>H4–H5:</strong> Eğitsel Coğrafya Oyunları ve Keşif Temelli Oyunlaştırma Uygulamaları</li>
-                                        <li><strong>H6–H8:</strong> STEAM Etkinlikleri, Dijital Haritalar, GPS Destekli Mobil Öğrenme ve Web 2.0</li>
-                                        <li><strong>H9:</strong> TÜBİTAK, TEKNOFEST ve MEB Robot Yarışması Odaklı Çevre/İklim Projeleri</li>
-                                        <li><strong>H10:</strong> <strong>Oyunlaştırma, Etkinlik ve Dijital Araçlarla Coğrafya Dersi Tasarımı</strong></li>
+                                        <li><span class="marker-hl"><strong>H4–H5:</strong> Eğitsel Coğrafya Oyunları ve Keşif Temelli Oyunlaştırma Uygulamaları</span></li>
+                                        <li><span class="marker-hl"><strong>H6–H8:</strong> STEAM Etkinlikleri, Dijital Haritalar, GPS Destekli Mobil Öğrenme ve Web 2.0</span></li>
+                                        <li><span class="marker-hl"><strong>H9:</strong> TÜBİTAK, TEKNOFEST ve MEB Robot Yarışması Odaklı Çevre/İklim Projeleri</span></li>
+                                        <li><span class="marker-hl"><strong>H10:</strong> Oyunlaştırma, Etkinlik ve Dijital Araçlarla Coğrafya Dersi Tasarımı</span></li>
                                     </ul>
                                 </div>
                                 <div class="card-box">
@@ -1478,8 +1498,9 @@
                                     <h4>10 Haftalık Konu Dağılımı</h4>
                                     <ul>
                                         <li><strong>H1–H2:</strong> Coğrafya Eğitiminde Ölçme, Okul ve Sınıf Tabanlı Biçimlendirici Değerlendirme</li>
-                                        <li><strong>H3–H5:</strong> Çalışma Yaprağı, Rubrik, Kontrol Listesi, Gözlem Formu, Öz/Akran Değerlendirme, Kavram Haritası ve Ürün Dosyası</li>
-                                        <li><strong>H6–H8:</strong> Öğrenme Çıktısı Analizi, Değerlendirme Aracı ve Etkinliği Tasarlama</li>
+                                        <li><span class="marker-hl"><strong>H3–H4:</strong> Çalışma Yaprağı, Rubrik, Kontrol Listesi, Öz, Akran ve Grup Değerlendirme</span></li>
+                                        <li><strong>H5–H6:</strong> Kavram Haritaları, Ürün Dosyası ve Öğrenme Çıktılarının Analizi</li>
+                                        <li><span class="marker-hl"><strong>H7–H8:</strong> Öğrenme Çıktılarına Yönelik Biçimlendirici Değerlendirme Araçları ve Etkinlikleri Tasarlama</span></li>
                                         <li><strong>H9–H10:</strong> Tasarlanan Araçların Değerlendirilmesi ve Paydaşlarla Etkileşim</li>
                                     </ul>
                                 </div>
