@@ -94,6 +94,16 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 10px;
+            padding: 4px 8px;
+            margin: -4px -8px;
+            transition: opacity 0.2s ease;
+        }
+
+        .brand-mini:hover {
+            opacity: 0.85;
         }
 
         .brand-mini img {
@@ -809,13 +819,13 @@
 <body>
 
     <header class="cockpit-bar">
-        <div class="brand-mini">
+        <a class="brand-mini" href="../index.html" title="Ana Sayfaya Dön">
             <img src="../assets/logo.png" alt="Hasbi Erdoğmuş Logo">
             <div>
                 <div class="brand-mini-title">HASBİ ERDOĞMUŞ</div>
                 <div class="brand-mini-sub">Coğrafya Dersi Etkileşimli Sunum Platformu</div>
             </div>
-        </div>
+        </a>
 
         <div class="topic-switcher" role="tablist" aria-label="Sunum Başlıkları">
             <button type="button" class="topic-btn active" data-topic="0">
