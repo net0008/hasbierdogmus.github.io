@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Millî Eğitim Akademisi Sözlü Sınav Sunum Kokpiti | Hasbi Erdoğmuş</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #1e3c72;
+            --navy-deep: #13284d;
+            --green: #00b894;
+            --green-soft: rgba(0, 184, 148, 0.12);
+            --amber: #f39c12;
+            --red: #e74c3c;
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --surface-alt: #eef3f9;
+            --text: #1f2937;
+            --muted: #5b6778;
+            --border: #dce4ef;
+            --shadow: 0 10px 28px rgba(19, 40, 77, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --navy: #58a6ff;
+            --navy-deep: #0b1324;
+            --green: #00d4a3;
+            --green-soft: rgba(0, 212, 163, 0.14);
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface-alt: #1f2733;
+            --text: #e6edf3;
+            --muted: #9aa7b8;
+            --border: #2c3646;
+            --shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ÜST KOKPİT BAR */
+        .cockpit-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand-mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mini img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .brand-mini-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .brand-mini-sub {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .topic-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            border: 1.5px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topic-btn:hover {
+            border-color: var(--green);
+            transform: translateY(-1px);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.25);
+        }
+
+        [data-theme="dark"] .topic-btn.active {
+            background: linear-gradient(135deg, #1f6feb, #00b894);
+        }
+
+        .cockpit-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-pill.warn {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .timer-pill.danger {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .tool-btn {
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            padding: 8px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .tool-btn:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .tool-btn.active-toggle {
+            background: var(--green-soft);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* ANA SAHNE */
+        .stage-container {
+            max-width: 1320px;
+            width: 95%;
+            margin: 22px auto 36px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .topic-hero {
+            background: linear-gradient(135deg, #13284d 0%, #1e3c72 60%, #0d6e6e 100%);
+            color: #ffffff;
+            padding: 24px 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .topic-hero .badge {
+            display: inline-block;
+            background: rgba(0, 212, 163, 0.22);
+            color: #7efce0;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .topic-hero h1 {
+            font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .topic-hero p {
+            margin-top: 6px;
+            opacity: 0.9;
+            font-size: 0.95rem;
+            max-width: 820px;
+        }
+
+        .ek1-chip {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            max-width: 310px;
+        }
+
+        /* ADIM SEKMELERİ */
+        .step-nav {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .step-tab {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            padding: 12px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .step-tab:hover {
+            border-color: var(--green);
+        }
+
+        .step-tab.active {
+            border-color: var(--green);
+            background: var(--green-soft);
+            box-shadow: 0 4px 12px rgba(0, 184, 148, 0.12);
+        }
+
+        .step-tab .step-num {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--green);
+            text-transform: uppercase;
+        }
+
+        .step-tab .step-name {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* İÇERİK PANELİ */
+        .slide-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            min-height: 460px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .slide-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+
+        .slide-header h2 {
+            font-size: 1.35rem;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .duration-tag {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .card-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .card-box.accent {
+            border-left: 4px solid var(--green);
+        }
+
+        .card-box h3 {
+            font-size: 1.02rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-box ul {
+            padding-left: 18px;
+        }
+
+        .card-box li {
+            margin-bottom: 8px;
+            font-size: 0.94rem;
+        }
+
+        .card-box p {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .data-table th {
+            background: #1e3c72;
+            color: #ffffff;
+            padding: 11px 14px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        .data-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .data-table tr:nth-child(even) td {
+            background: var(--surface-alt);
+        }
+
+        /* CANLI DEMO SEÇİCİ VE IFRAME SAHNESİ */
+        .demo-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .demo-btn {
+            border: 1.5px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            padding: 9px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s;
+        }
+
+        .demo-btn.active {
+            background: var(--green);
+            color: #0b1324;
+            border-color: var(--green);
+        }
+
+        .demo-frame-wrap {
+            position: relative;
+            width: 100%;
+            height: 540px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        .demo-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .demo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .demo-gallery img {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .open-ext {
+            margin-left: auto;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+        }
+
+        .open-ext:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* SUNUCU NOTU KUTUSU */
+        .speaker-note {
+            background: rgba(243, 156, 18, 0.1);
+            border: 1px dashed var(--amber);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 0.88rem;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .speaker-note i {
+            color: var(--amber);
+            margin-top: 3px;
+        }
+
+        body.hide-notes .speaker-note {
+            display: none;
+        }
+
+        /* ALT GEZİNTİ */
+        .slide-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-step-btn {
+            border: none;
+            background: #1e3c72;
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-step-btn.secondary {
+            background: var(--surface-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .nav-step-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* PORTFOLYO ÇEKMECESİ */
+        .portfolio-strip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .portfolio-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .portfolio-pill {
+            text-decoration: none;
+            color: var(--text);
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .portfolio-pill:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        @media (max-width: 1024px) {
+            .step-nav {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .step-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .demo-frame-wrap {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="cockpit-bar">
+        <div class="brand-mini">
+            <img src="../assets/logo.png" alt="Hasbi Erdoğmuş Logo">
+            <div>
+                <div class="brand-mini-title">HASBİ ERDOĞMUŞ</div>
+                <div class="brand-mini-sub">Millî Eğitim Akademisi · Coğrafya Sözlü Sunum Kokpiti</div>
+            </div>
+        </div>
+
+        <div class="topic-switcher" role="tablist" aria-label="Sözlü Sınav Konuları">
+            <button type="button" class="topic-btn active" data-topic="0">
+                <i class="fas fa-layer-group"></i> 1. 5E ve 7E Modeli
+            </button>
+            <button type="button" class="topic-btn" data-topic="1">
+                <i class="fas fa-globe-americas"></i> 2. CBS Tabanlı Materyal
+            </button>
+            <button type="button" class="topic-btn" data-topic="2">
+                <i class="fas fa-gamepad"></i> 3. Oyunlaştırma & Dijital Tasarım
+            </button>
+        </div>
+
+        <div class="cockpit-tools">
+            <div class="timer-pill" id="timerBox" title="30 Dakikalık Sözlü Sınav Sayacı">
+                <i class="fas fa-stopwatch"></i>
+                <span id="timerDisplay">30:00</span>
+                <button type="button" class="tool-btn" id="timerToggle" aria-label="Sayacı Başlat/Durdur" style="padding:4px 8px;">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button type="button" class="tool-btn" id="timerReset" aria-label="Sayacı Sıfırla" style="padding:4px 8px;">
+                    <i class="fas fa-undo"></i>
+                </button>
+            </div>
+            <button type="button" class="tool-btn active-toggle" id="notesToggle" title="Sunucu İpuçlarını Göster/Gizle">
+                <i class="fas fa-sticky-note"></i> İpuçları
+            </button>
+            <button type="button" class="tool-btn" id="themeToggle" title="Açık/Koyu Tema">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button type="button" class="tool-btn" id="fullscreenToggle" title="Tam Ekran">
+                <i class="fas fa-expand"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="stage-container">
+        <section class="topic-hero" id="topicHero"></section>
+
+        <nav class="step-nav" id="stepNav" aria-label="Ders Sunum Aşamaları"></nav>
+
+        <section class="slide-panel" id="slidePanel"></section>
+
+        <aside class="portfolio-strip" aria-label="Hızlı Portfolyo Kanıtları">
+            <strong style="font-size: 0.85rem; color: var(--navy);">
+                <i class="fas fa-award" style="color: var(--green);"></i> Komisyon Soru-Cevap Hızlı Erişim:
+            </strong>
+            <div class="portfolio-links">
+                <a class="portfolio-pill" href="../module-rainfall.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-trophy"></i> MEB OGM Türkiye 1.'liği (2019)
+                </a>
+                <a class="portfolio-pill" href="../module-5e.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-medal"></i> En İyi 5E İçerik (2016)
+                </a>
+                <a class="portfolio-pill" href="../module-scale.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-chalkboard"></i> EBA'da Yayında: Ölçek
+                </a>
+                <a class="portfolio-pill" href="../project-pardus-asistan.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linux"></i> Pardus ETAP 23 Asistan
+                </a>
+                <a class="portfolio-pill" href="../project-tubitak.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-flask"></i> TÜBİTAK 4007 Bergama 2050
+                </a>
+                <a class="portfolio-pill" href="../about.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-user-tie"></i> Özgeçmiş (1996-2026)
+                </a>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        const TOPICS = [
+            {
+                badge: 'Konu 1 · Yapılandırmacı Öğretim Tasarımı',
+                title: 'Yapılandırmacı Ders İşleme Modelleri: 5E ve 7E Modeli',
+                subtitle: 'Türkiye Yüzyılı Maarif Modeli beceri ve değer çerçevesiyle bütünleştirilmiş, coğrafya eğitiminde etkileşimli 5E/7E ders tasarımı.',
+                ek1: '<strong>EK-1 Odağı:</strong> Ders başlangıç-gelişme-bitiş tasarımı (10p), Alan öğretim yöntemleri (10p), EBA/MEBİ/ÖBA ilişkisi (5p).',
+                steps: [
+                    {
+                        num: '1. Adım',
+                        name: 'Amaç & Maarif Uyumu',
+                        duration: '3-4 dk',
+                        icon: 'fa-bullseye',
+                        note: 'Girişte 1996\'dan bugüne Coğrafya Öğretmenliği + 2008\'den beri İlçe Bilişim Koordinatörlüğü birikiminizi tek cümlede bağlayın; bilgi aktarımından "Mekânsal Sorgulama"ya geçişi vurgulayın.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-compass"></i> Ders Tasarımının Odağı</h3>
+                                    <ul>
+                                        <li><strong>Kazanım (COĞ.10.6.3 / 9. Sınıf):</strong> Mekânın özelliklerine göre afetlerden korunma uygulamalarına karar verebilme.</li>
+                                        <li><strong>Temel Problem Durumu:</strong> <em>"Doğa mı kusurlu, biz mi?"</em> — Deprem ve sel afetlerinde yanlış yer seçiminin mekânsal analizi.</li>
+                                        <li><strong>Beceriler:</strong> SBAB10.1 (Harita Okuma), SBAB10.2 (Harita Üzerinde Analiz ve Çıkarım), Eleştirel Düşünme, İş Birliği.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-seedling"></i> Maarif Modeli Bütünleşmesi</h3>
+                                    <ul>
+                                        <li><strong>Okuryazarlık:</strong> OB1 Bilgi Okuryazarlığı, OB2 Dijital Okuryazarlık, OB4 Görsel Okuryazarlık.</li>
+                                        <li><strong>Erdem–Değer–Eylem:</strong> Duyarlılık (D5) ve Sorumluluk (D16) değerlerinin somut mekânsal kararlara dönüştürülmesi.</li>
+                                        <li><strong>Öğrenci Rolü:</strong> Pasif dinleyici değil; harita kanıtlarıyla karar üreten <em>"Mekânsal Analist"</em>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '2. Adım',
+                        name: '5E vs 7E Çerçevesi',
+                        duration: '6-7 dk',
+                        icon: 'fa-project-diagram',
+                        note: 'Komisyon 5E ile 7E farkını mutlaka sorar veya bekler: 7E\'deki "Elicit (Teşvik/Ön Bilgi)" adımının Maarif Modeli "Köprü Kurma"ya, "Extend (İlişkilendirme/Transfer)" adımının ise "Öğrenme Aktarımı"na denk geldiğini vurgulayın.',
+                        html: `
+                            <div class="card-box">
+                                <h3><i class="fas fa-exchange-alt"></i> 5E ve 7E Modellerinin Karşılaştırmalı Coğrafya Uygulaması</h3>
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Basamak</th>
+                                            <th>5E Modeli (Bybee)</th>
+                                            <th>7E Modeli (Eisenkraft)</th>
+                                            <th>Coğrafya Sınıfı Uygulaması (Örnek)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>1</strong></td>
+                                            <td><em>(Giriş içinde)</em></td>
+                                            <td><strong>Elicit (Teşvik Etme / Ön Bilgi)</strong></td>
+                                            <td>Yanlış yerleşim afet görseliyle ön kavram yanılgılarını ortaya çıkarma (<em>Köprü Kurma</em>).</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>2</strong></td>
+                                            <td><strong>Engage (Giriş)</strong></td>
+                                            <td><strong>Engage (İlgi Uyandırma)</strong></td>
+                                            <td>30.10.2020 Seferihisar depremi &amp; 28.10.2025 Bergama seli gerçek hayat vakası.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>3</strong></td>
+                                            <td><strong>Explore (Keşfetme)</strong></td>
+                                            <td><strong>Explore (Keşfetme)</strong></td>
+                                            <td>20m Bergama izohips haritasında fay, eğim ve vadi tabanı analizi; ya da interaktif hava kütlesi deneyi.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>4</strong></td>
+                                            <td><strong>Explain (Açıklama)</strong></td>
+                                            <td><strong>Explain (Açıklama)</strong></td>
+                                            <td>Mentimeter Isı Haritası ile grup kararlarının anlık görselleştirilmesi ve kavramlaştırma.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>5</strong></td>
+                                            <td><strong>Elaborate (Derinleştirme)</strong></td>
+                                            <td><strong>Elaborate (Derinleştirme)</strong></td>
+                                            <td>Afet yönetimi ve sürdürülebilirlik gerekçelendirmesi (hastane / toplanma alanı seçimi).</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>6</strong></td>
+                                            <td><strong>Evaluate (Değerlendirme)</strong></td>
+                                            <td><strong>Evaluate (Değerlendirme)</strong></td>
+                                            <td>Analitik rubrik, özdeğerlendirme ve süreç odaklı karar puanlaması.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>7</strong></td>
+                                            <td><em>(Derinleştirme içinde)</em></td>
+                                            <td><strong>Extend (Kapsamına Alma / Transfer)</strong></td>
+                                            <td>Bilginin farklı bir şehre / yeni probleme aktarımı (Google Earth Pro lojistik analizi).</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '3. Adım',
+                        name: 'Canlı Ders Materyali',
+                        duration: '10 dk',
+                        icon: 'fa-desktop',
+                        note: 'Tahtada önce ödüllü "Oluşumuna Göre Yağışlar" modülünde 5E Keşfetme adımını 1 dakika canlı gösterin, ardından Bergama İzohips uMap haritasına geçip istasyon çalışmasının nasıl işlediğini anlatın.',
+                        demos: [
+                            {
+                                label: 'Oluşumuna Göre Yağışlar (MEB 1.\'si)',
+                                icon: 'fa-cloud-rain',
+                                url: 'https://net0008.github.io/olusumuna_gore_yagislar/',
+                                ext: '../module-rainfall.html'
+                            },
+                            {
+                                label: 'Bergama 20m İzohips Haritası (5E Keşfetme)',
+                                icon: 'fa-map-marked-alt',
+                                url: 'https://umap.openstreetmap.fr/tr/map/bergama-izohips-haritas-20m_1386165?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled#13/39.114279/27.179832',
+                                ext: '../project-5e-lesson-plan.html'
+                            },
+                            {
+                                label: 'Sürekli Rüzgarlar (HTML5 Modül)',
+                                icon: 'fa-wind',
+                                url: '../projeler/Surekli_Ruzgarlar/index.html',
+                                ext: '../module-winds.html'
+                            }
+                        ]
+                    },
+                    {
+                        num: '4. Adım',
+                        name: 'MEB Ekosistemi',
+                        duration: '4 dk',
+                        icon: 'fa-school',
+                        note: 'EK-1 Bölüm 2.3 (0-5 puan): MEBİ, EBA, ÖBA ve Pardus ETAP 23 isimlerini özellikle ve somut kullanım senaryosuyla anın.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-laptop"></i> MEBİ · EBA · ÖBA Entegrasyonu</h3>
+                                    <ul>
+                                        <li><strong>EBA (Eğitim Bilişim Ağı):</strong> Hazırlanan HTML5 / SCORM paketlerinin tüm öğretmen ve öğrencilere açık paylaşımı (ör. <em>Harita Ölçek İlişkisi</em> materyali EBA'da yayındadır).</li>
+                                        <li><strong>MEBİ (Bireysel Öğrenme Platformu):</strong> Ders sonrası pekiştirme, konu özetleri ve bireysel eksik tamamlama testleriyle 7E'nin <em>Extend</em> basamağının desteklenmesi.</li>
+                                        <li><strong>ÖBA (Öğretmen Bilişim Ağı):</strong> 5E/7E örnek ders tasarımlarının ve dijital materyal geliştirme yöntemlerinin meslektaşlarla paylaşımı.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fab fa-linux"></i> Pardus ETAP 23 Etkileşimli Tahta Uyumu</h3>
+                                    <ul>
+                                        <li>Geliştirilen tüm materyaller <strong>tarayıcı tabanlı (HTML5)</strong> olduğu için kurulum gerektirmeden Pardus ETAP 23 üzerinde akıcı çalışır.</li>
+                                        <li><strong>Pardus Asistan</strong> çalışması ile etkileşimli tahta kullanıcılarının yaşadığı teknik engellerin önceden çözülmesi sağlanmıştır.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '5. Adım',
+                        name: 'Ölçme & Farklılaştırma',
+                        duration: '3-4 dk',
+                        icon: 'fa-clipboard-check',
+                        note: 'Sadece çoktan seçmeli test değil; süreç odaklı ölçme (Mentimeter ısı haritası + analitik rubrik + 3B destekleme/zenginleştirme) yaptığınızı belirtin.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-tasks"></i> Süreç Odaklı Ölçme ve Değerlendirme</h3>
+                                    <ul>
+                                        <li><strong>Dijital Sentez (Açıklama):</strong> Grup kararlarının <em>Mentimeter Isı Haritası</em> ile anlık görselleştirilip sınıfça değerlendirilmesi.</li>
+                                        <li><strong>Performans Görevi:</strong> Bergama için harita kanıtlarına dayalı <em>"Acil Toplanma Alanı"</em> ve <em>"Geçici Barınma Merkezi"</em> tasarımı.</li>
+                                        <li><strong>Özdeğerlendirme &amp; Analitik Rubrik:</strong> Karar gerekçelendirme ve iş birliği ölçütleriyle puanlama.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-sliders-h"></i> Zenginleştirme ve Destekleme</h3>
+                                    <ul>
+                                        <li><strong>Zenginleştirme:</strong> Hızlı ilerleyen öğrencilerin Google Earth Pro 3B görünümünde ambulans ulaşımı (lojistik) ve maliyet-fayda analizi yapması.</li>
+                                        <li><strong>Destekleme:</strong> Fay ve dik yamaçları hafif tonlanmış <em>Yönlendirilmiş Çalışma Kâğıtları</em>, 3B topoğrafya maketleri ve adım adım risk analizi.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '6. Adım',
+                        name: 'Soru-Cevap Hazırlığı',
+                        duration: '3 dk',
+                        icon: 'fa-comments',
+                        note: 'Sunumunuzu "Özetle 5E ve 7E sadece bir sıralama değil, öğrenciyi keşfeden özneye dönüştüren bir tasarım disiplinidir" cümlesiyle kapatıp soruları bekleyin.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box">
+                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 1</h3>
+                                    <p><strong>"5E modeli her coğrafya konusunda ve 40 dakikalık tek derste uygulanabilir mi?"</strong></p>
+                                    <p><strong>Yanıt Çerçevesi:</strong> Soyut veya beceri temelli konularda (40+40 blok veya ters-yüz/MEBİ destekli karma öğrenme ile) çok etkilidir; kısa derslerde bazı basamaklar sınıf dışı dijital hazırlıkla desteklenebilir.</p>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 2</h3>
+                                    <p><strong>"7E modelinin Maarif Modeli'ne katkısı nedir?"</strong></p>
+                                    <p><strong>Yanıt Çerçevesi:</strong> 7E'deki <em>Elicit</em> basamağı Maarif Modeli'ndeki <em>Köprü Kurma / Ön Kabuller</em> ile; <em>Extend</em> basamağı ise becerinin yeni yaşam durumlarına transferiyle birebir örtüşür.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                badge: 'Konu 2 · Mekânsal Veri & Uzaktan Algılama',
+                title: 'CBS Tabanlı Ders Materyali Geliştirme',
+                subtitle: 'Uydu verileri, Dijital Yükseklik Modeli (DEM) ve açık kaynak web haritalarıyla öğrencilere mekânsal analiz becerisi kazandıran ders materyalleri.',
+                ek1: '<strong>EK-1 Odağı:</strong> Bilimsel/teknolojik gelişmelere hâkimiyet (5p), Öğretim materyali zenginleştirme (10p), Veri okuryazarlığı.',
+                steps: [
+                    {
+                        num: '1. Adım',
+                        name: 'Neden CBS Materyali?',
+                        duration: '3-4 dk',
+                        icon: 'fa-bullseye',
+                        note: 'Statik atlas haritalarından dinamik, sorgulanabilir ve yerel gerçekliğe (öğrencinin yaşadığı çevreye) dayalı CBS materyallerine geçişin motivasyonu nasıl artırdığını vurgulayın.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-layer-group"></i> Pedagojik Gerekçe</h3>
+                                    <ul>
+                                        <li><strong>Soyuttan Somuta:</strong> Öğrenci haritayı yalnızca ezberlenen bir görsel değil, katman katman sorgulanan canlı bir veri seti olarak görür.</li>
+                                        <li><strong>Yerel Bağlam Gücü:</strong> Bergama Havzası gibi öğrencinin bizzat bildiği coğrafya üzerinde sel, kuraklık ve zemin analizi yapmak kalıcılığı artırır.</li>
+                                        <li><strong>Kapsamlı Beceriler:</strong> Mekânsal Sorgulama, Veri Okuryazarlığı (OB1/OB2), Neden-Sonuç İlişkisi Kurma.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-satellite"></i> Kullanılan Veri ve Teknolojiler</h3>
+                                    <ul>
+                                        <li><strong>Google Earth Engine (GEE) &amp; Python (geemap):</strong> Bulut tabanlı büyük veri işleme ve spektral indeks hesaplama.</li>
+                                        <li><strong>Sentinel-2 &amp; USGS SRTM DEM:</strong> Çok bantlı uydu görüntüleri ve sayısal yükselti modelleri.</li>
+                                        <li><strong>HTML5 Sürgülü (Swipe) Arayüz:</strong> Etkileşimli tahtada ek yazılım gerektirmeden katman karşılaştırma.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '2. Adım',
+                        name: 'Geliştirme İş Akışı',
+                        duration: '5-6 dk',
+                        icon: 'fa-cogs',
+                        note: 'Öğretmenin karmaşık CBS yazılımlarını sınıfa kurmak zorunda kalmadan nasıl hafif ve hızlı web materyali üretebileceğini 4 adımda özetleyin.',
+                        html: `
+                            <div class="card-box">
+                                <h3><i class="fas fa-sitemap"></i> Öğretmen İçin 4 Aşamalı CBS Materyal Üretim Süreci</h3>
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Aşama</th>
+                                            <th>Araç / Kaynak</th>
+                                            <th>Yapılan İşlem</th>
+                                            <th>Sınıf İçi Karşılığı</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>1. Veri Temini</strong></td>
+                                            <td>Sentinel-2, SRTM DEM, JRC Su Verisi</td>
+                                            <td>Çalışma alanı (ROI) için tarih ve bulut filtrelemesi</td>
+                                            <td>Güncel ve gerçek uydu gözlemi</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>2. Mekânsal Analiz</strong></td>
+                                            <td>Google Earth Engine / Python</td>
+                                            <td>NDVI = (B8-B4)/(B8+B4) veya taşkın/eğim sınıflandırması</td>
+                                            <td>Ham veriden tematik katman üretimi</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>3. Pedagojik Sadeleştirme</strong></td>
+                                            <td>Renk paleti &amp; lejant tasarımı</td>
+                                            <td>Gürültüyü azaltıp sınıf seviyesine uygun kontrast oluşturma</td>
+                                            <td>Görsel okuryazarlık ve odaklanma</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>4. Web Yayınlama</strong></td>
+                                            <td>HTML5 / JS Karşılaştırma Slider'ı</td>
+                                            <td>Öncesi–sonrası veya uydu–analiz katmanı karşılaştırması</td>
+                                            <td>Pardus ETAP tahtada tek tıkla etkileşim</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '3. Adım',
+                        name: 'Canlı CBS Haritaları',
+                        duration: '12 dk',
+                        icon: 'fa-map',
+                        note: 'Bu bölüm en güçlü kozunuz! 3 haritada da sürgüyü sağa-sola kaydırarak öğrencilere "Sen olsan hastaneyi/tarlayı nereye kurardın?" sorusunu nasıl sorduğunuzu canlı gösterin.',
+                        demos: [
+                            {
+                                label: 'Sel Riski Modellemesi (Bergama)',
+                                icon: 'fa-water',
+                                url: '../projeler/egitim-materyalleri/index.html',
+                                ext: '../project-gis-flood.html'
+                            },
+                            {
+                                label: 'NDVI Bitki Örtüsü & Su Stresi',
+                                icon: 'fa-leaf',
+                                url: '../projeler/egitim-materyalleri/ndvi_analizi.html',
+                                ext: '../project-gis-ndvi.html'
+                            },
+                            {
+                                label: 'Zemin Stabilite & Yerleşim',
+                                icon: 'fa-mountain',
+                                url: '../projeler/egitim-materyalleri/zemin_analizi.html',
+                                ext: '../project-gis-soil.html'
+                            }
+                        ]
+                    },
+                    {
+                        num: '4. Adım',
+                        name: 'MEB Ekosistemi',
+                        duration: '4 dk',
+                        icon: 'fa-school',
+                        note: 'EK-1 Madde 2.3: MEB CBS verileri, EBA harita etkinlikleri, MEBİ konu pekiştirme ve Pardus ETAP 23 üzerinde sıfır kurulum avantajını vurgulayın.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-network-wired"></i> MEB Dijital Ekosistemi ile Bağlantı</h3>
+                                    <ul>
+                                        <li><strong>EBA &amp; Ders Kitapları:</strong> Ders kitaplarındaki harita okuma ve afet kazanımlarının etkileşimli uydu katmanlarıyla zenginleştirilmesi.</li>
+                                        <li><strong>MEBİ:</strong> Uzaktan algılama ve doğal afetler ünitesinde öğrencilerin bireysel soru ve tekrarlarıyla bütünleştirilmesi.</li>
+                                        <li><strong>ÖBA:</strong> Coğrafya öğretmenlerinin açık kaynak (QGIS, uMap, GEE) araçlarıyla yerel harita materyali üretmesine yönelik hizmet içi paylaşım.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-shield-alt"></i> Erişilebilirlik &amp; Tahta Performansı</h3>
+                                    <ul>
+                                        <li><strong>Sıfır Kurulum:</strong> Okul bilgisayarlarında ağır masaüstü CBS lisansı veya yüksek donanım gerektirmez.</li>
+                                        <li><strong>Pardus ETAP Uyumlu:</strong> Hafif HTML5/CSS/JS yapısı sayesinde etkileşimli tahtada gecikmesiz dokunmatik kaydırma sağlar.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '5. Adım',
+                        name: 'Ölçme & Değerlendirme',
+                        duration: '3 dk',
+                        icon: 'fa-check-double',
+                        note: 'CBS ders materyalinde ölçmenin sadece "NDVI formülü nedir?" değil, haritadan kanıt göstererek karar verme üzerine kurulduğunu söyleyin.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-search-location"></i> Mekânsal Çıkarım Görevleri</h3>
+                                    <ul>
+                                        <li><strong>Sel Senaryosu:</strong> Haritada taşkın riskli vadi tabanlarını tespit edip güvenli yapılaşma sınırını çizme.</li>
+                                        <li><strong>NDVI Yorumlama:</strong> 0,2'nin altındaki stresli tarım parsellerini ayırıp sulama planı önerme.</li>
+                                        <li><strong>Zemin Uygunluğu:</strong> Eğim, fay ve zemin katmanlarını çakıştırarak gerekçeli yerleşim raporu sunma.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-ruler-combined"></i> Değerlendirme Araçları</h3>
+                                    <ul>
+                                        <li><strong>Kanıta Dayalı Rubrik:</strong> Konum seçimi tutarlılığı, katman ilişkisi kurma ve bilimsel dil kullanımı.</li>
+                                        <li><strong>Çıkış Bileti (Exit Ticket):</strong> Ders sonunda tek bir uydu kesiti üzerinden 2 dakikalık yorum sorusu.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '6. Adım',
+                        name: 'Soru-Cevap Hazırlığı',
+                        duration: '3 dk',
+                        icon: 'fa-comments',
+                        note: 'Donanım/internet kısıtı olan köy veya ilçe okullarında bu materyallerin çevrimdışı (statik çıktı/paket) olarak da çalışabildiğini hatırlatın.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box">
+                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 1</h3>
+                                    <p><strong>"Her coğrafya öğretmeni Google Earth Engine veya Python bilmek zorunda mı?"</strong></p>
+                                    <p><strong>Yanıt Çerçevesi:</strong> Hayır; geliştirilen bu açık HTML5 şablonları ve <em>uMap / MEB CBS</em> araçları sayesinde öğretmenler yalnızca görsel katmanları değiştirerek dakikalar içinde kendi ilçelerinin materyalini üretebilir.</p>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 2</h3>
+                                    <p><strong>"İnternet kesintisinde bu CBS materyalleri nasıl kullanılır?"</strong></p>
+                                    <p><strong>Yanıt Çerçevesi:</strong> Harita karoları önceden statik katman olarak paketlendiğinde (örneğin hazırladığımız Sel, NDVI ve Zemin modülleri) internet olmadan da etkileşimli tahtada birebir çalışır.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                badge: 'Konu 3 · Etkileşim, Oyunlaştırma ve Dijital Pedagoji',
+                title: 'Oyunlaştırma, Etkinlik ve Dijital Araçlarla Coğrafya Dersi Tasarımı',
+                subtitle: 'Z kuşağının dikkatini aktif üretime çeviren; oyunlaştırma, 3D kodlama ve anlık geri bildirim araçlarıyla tasarlanmış coğrafya öğrenme deneyimleri.',
+                ek1: '<strong>EK-1 Odağı:</strong> Öğrenci katılımı &amp; özgün etkinlik tasarımı (10p), Eğitim teknolojisi örnekleri (5p), Ölçme araçları (10p).',
+                steps: [
+                    {
+                        num: '1. Adım',
+                        name: 'Tasarım Felsefesi',
+                        duration: '3-4 dk',
+                        icon: 'fa-lightbulb',
+                        note: 'Oyunlaştırmanın "sadece derste oyun oynatmak" değil; görev, geri bildirim, ilerleme ve sağlıklı rekabet mekaniklerini öğrenme hedefine bağlamak olduğunu vurgulayın.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-rocket"></i> Tüketenden Üretene Geçiş</h3>
+                                    <ul>
+                                        <li><strong>Oyunlaştırma (Gamification):</strong> Puan (Eko-XP), rozet, görev kilidi ve senaryo rolüyle (<em>Saha Ajanı / Kriz Masası</em>) içsel motivasyonu artırma.</li>
+                                        <li><strong>Disiplinlerarası Bağ:</strong> Coğrafyayı Tinkercad 3D tasarım, blok tabanlı kodlama (Codeblocks) ve veri panolarıyla birleştirme.</li>
+                                        <li><strong>Amaç Odaklılık:</strong> Teknoloji araçtır; merkezde her zaman coğrafi muhakeme ve kazanım yer alır.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-puzzle-piece"></i> Tasarım Döngüsü (4 Bileşen)</h3>
+                                    <ul>
+                                        <li><strong>1. Hikâye &amp; Rol:</strong> Öğrenciye gerçekçi bir problem ve sorumluluk verme (örn. <em>Bergama 2050</em>).</li>
+                                        <li><strong>2. Etkileşimli Araç:</strong> Keşfetme ve manipülasyon imkânı sunan dijital ortam.</li>
+                                        <li><strong>3. Anlık Geri Bildirim:</strong> Hata yaptığında sebebiyle birlikte yönlendirme.</li>
+                                        <li><strong>4. Öğretmen Analitiği:</strong> Sınıfın öğrenme hızını gerçek zamanlı izleme.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '2. Adım',
+                        name: 'Araç Ekosistemi',
+                        duration: '5-6 dk',
+                        icon: 'fa-toolbox',
+                        note: 'Farklı coğrafya konularına göre hangi dijital aracı neden seçtiğinizi gösteren bu matris, alan eğitimi hâkimiyetinizi çok net gösterir.',
+                        html: `
+                            <div class="card-box">
+                                <h3><i class="fas fa-th-large"></i> Konu–Araç Eşleştirme Matrisi</h3>
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Coğrafya Konusu</th>
+                                            <th>Dijital Araç / Platform</th>
+                                            <th>Oyunlaştırma &amp; Etkinlik Mekanizması</th>
+                                            <th>Kazandırılan Beceri</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>İzohipsler &amp; Yer Şekilleri</strong></td>
+                                            <td>İzohips Operasyonu (uMap + Firebase)</td>
+                                            <td>10 kritik saha görevi + canlı Karargâh öğretmen takip paneli</td>
+                                            <td>Eğim, bakı, vadi-sırt ayrımı</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>İklim Değişikliği</strong></td>
+                                            <td>Bergama 2050 Zaman Tüneli (NASA POWER)</td>
+                                            <td>Eko-XP puanı, Kahraman/Strateji modu, iklim karnesi ve rozetler</td>
+                                            <td>Neden-sonuç &amp; sürdürülebilir karar</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Koordinat Sistemi &amp; Katmanlar</strong></td>
+                                            <td>Tinkercad 3D &amp; Codeblocks</td>
+                                            <td>Paralel/meridyenleri algoritma ve döngülerle 3 boyutlu inşa etme</td>
+                                            <td>Mekânsal-matematiksel düşünme</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Ölçek &amp; Harita Bilgisi</strong></td>
+                                            <td>Harita Ölçek İlişkisi (HTML5 / EBA)</td>
+                                            <td>Aynı kâğıt çerçevesinde ölçek değişiminin etkisini canlı gözlem</td>
+                                            <td>Oran-orantı ve ayrıntı ilişkisi</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Değerlendirme &amp; Tekrar</strong></td>
+                                            <td>Modern Soru Atlası</td>
+                                            <td>Google E-Tablolar'dan beslenen anında etkileşimli soru çözümü</td>
+                                            <td>Anlık özdeğerlendirme</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '3. Adım',
+                        name: 'Canlı Proje Vitrini',
+                        duration: '12 dk',
+                        icon: 'fa-gamepad',
+                        note: 'Burada TÜBİTAK 4007 Bergama 2050 simülasyonunu canlı açıp sürgüleri oynatın, ardından EBA\'daki Harita Ölçek İlişkisi veya İzohips Operasyonu ekranlarını gösterin.',
+                        demos: [
+                            {
+                                label: 'Bergama 2050: İklim Zaman Tüneli (TÜBİTAK)',
+                                icon: 'fa-thermometer-half',
+                                url: 'https://net0008.github.io/bergamaiklimapp/index.html',
+                                ext: '../project-tubitak.html'
+                            },
+                            {
+                                label: 'Harita Ölçek İlişkisi (EBA\'da Yayında)',
+                                icon: 'fa-search-plus',
+                                url: '../projeler/Harita_Olcek_iliskisi/index.html',
+                                ext: '../module-scale.html'
+                            },
+                            {
+                                label: 'İzohips Operasyonu (Ekran Görüntüleri)',
+                                icon: 'fa-images',
+                                type: 'gallery',
+                                ext: '../project-egitsel-oyun.html'
+                            }
+                        ]
+                    },
+                    {
+                        num: '4. Adım',
+                        name: 'MEB Ekosistemi',
+                        duration: '4 dk',
+                        icon: 'fa-school',
+                        note: 'Modern Soru Atlası ve EBA/MEBİ arasındaki tamamlayıcı ilişkiyi ve öğretmenlere kodlama bilmeden içerik üretme kolaylığı sağladığınızı vurgulayın.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-graduation-cap"></i> MEBİ · EBA · ÖBA Bağlantısı</h3>
+                                    <ul>
+                                        <li><strong>EBA:</strong> <em>Harita Ölçek İlişkisi</em> gibi etkileşimli senaryoların doğrudan EBA üzerinden ülke genelinde öğretmen ve öğrencilere sunulması.</li>
+                                        <li><strong>MEBİ:</strong> Ders içi oyunlaştırma etkinliği sonrasında öğrencilerin MEBİ üzerinden bireysel konu tarama ve telafi yapması.</li>
+                                        <li><strong>ÖBA:</strong> Öğretmenlerin Google E-Tablolar veya hazır dijital araçlarla kendi etkileşimli etkinliklerini üretme yetkinliğinin desteklenmesi.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-universal-access"></i> Kapsayıcılık &amp; Pedagojik Denge</h3>
+                                    <ul>
+                                        <li><strong>Bireyselleştirme:</strong> <em>Bergama 2050</em> simülasyonundaki Çift Mod (öğrenci için Kahraman Modu, yetişkin/veli için Strateji Modu).</li>
+                                        <li><strong>Sadeleştirme İlkesi:</strong> Dikkat dağıtıcı aşırı görsel yerine yalnızca kazanıma hizmet eden temiz arayüz.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '5. Adım',
+                        name: 'Ölçme & Öğretmen Paneli',
+                        duration: '3-4 dk',
+                        icon: 'fa-chart-line',
+                        note: 'Oyunlaştırmada eğlencenin yanında öğretmenin ölçme verisi alabilmesinin (Firebase Karargâh Paneli / Modern Soru Atlası / Rubrik) altını çizin.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box accent">
+                                    <h3><i class="fas fa-tachometer-alt"></i> Gerçek Zamanlı Öğrenme Analitiği</h3>
+                                    <ul>
+                                        <li><strong>Karargâh Paneli (İzohips Operasyonu):</strong> Öğretmenin sınıf içindeki öğrenci ilerleyişini ve hata yaptığı görevleri anlık görmesi.</li>
+                                        <li><strong>Modern Soru Atlası:</strong> Öğretmenin kodlama bilmeden Google E-Tablolar'dan soru güncelleyip öğrencilere etkileşimli uygulayabilmesi.</li>
+                                        <li><strong>Gelecek Raporu (TÜBİTAK 4007):</strong> Öğrencinin karbon ayak izi ve iklim kararlarına göre kişiselleştirilmiş dönüt alması.</li>
+                                    </ul>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-award"></i> Çoklu Değerlendirme Yaklaşımı</h3>
+                                    <ul>
+                                        <li>Görev tamamlama ve doğruluk oranı (Biçimlendirici değerlendirme).</li>
+                                        <li>Akran ve özdeğerlendirme formları.</li>
+                                        <li>3D model / ürün çıktısı kontrol listesi.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        num: '6. Adım',
+                        name: 'Soru-Cevap Hazırlığı',
+                        duration: '3 dk',
+                        icon: 'fa-comments',
+                        note: '"Dijital araçlar öğretmenin yerini almaz; öğretmenin sınıf içi rehberliğini ve veri temelli geri bildirim gücünü katlar" mesajıyla kapatın.',
+                        html: `
+                            <div class="grid-2">
+                                <div class="card-box">
+                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 1</h3>
+                                    <p><strong>"Oyunlaştırma dersin ciddiyetini veya akademik odağını zedeler mi?"</strong></p>
+                                    <p><strong>Yanıt Çerçevesi:</strong> Oyunlaştırma eğlence uğruna konu dışına çıkmak değildir; her puan, rozet ve görev doğrudan öğretim programındaki bir coğrafya kazanımına bağlandığında akademik odak aksine güçlenir.</p>
+                                </div>
+                                <div class="card-box">
+                                    <h3><i class="fas fa-question-circle"></i> Olası Komisyon Sorusu 2</h3>
+                                    <p><strong>"Her öğrencide cihaz olmayan sınıflarda bu etkinlikler nasıl yürütülür?"</strong></p>
+                                    <p><strong>Yanıt Çerçevesi:</strong> Etkileşimli tahtada istasyon / grup temsilcisi yöntemiyle tüm sınıf tek tahtada aktif karar verici olabilir; bireysel cihaz gerektiren kısımlar ise evde MEBİ / EBA üzerinden tamamlanır.</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            }
+        ];
+
+        let currentTopic = 0;
+        let currentStep = 0;
+        let currentDemo = 0;
+
+        // SAYAÇ DURUMU
+        let totalSeconds = 30 * 60;
+        let timerInterval = null;
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerBox = document.getElementById('timerBox');
+        const timerToggle = document.getElementById('timerToggle');
+
+        function renderTimer() {
+            const m = Math.floor(totalSeconds / 60);
+            const s = totalSeconds % 60;
+            timerDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            timerBox.classList.remove('warn', 'danger');
+            if (totalSeconds <= 120) timerBox.classList.add('danger');
+            else if (totalSeconds <= 300) timerBox.classList.add('warn');
+        }
+
+        timerToggle.addEventListener('click', () => {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerToggle.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                timerToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                timerInterval = setInterval(() => {
+                    if (totalSeconds > 0) {
+                        totalSeconds--;
+                        renderTimer();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        timerToggle.innerHTML = '<i class="fas fa-play"></i>';
+                    }
+                }, 1000);
+            }
+        });
+
+        document.getElementById('timerReset').addEventListener('click', () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            totalSeconds = 30 * 60;
+            timerToggle.innerHTML = '<i class="fas fa-play"></i>';
+            renderTimer();
+        });
+
+        // TEMA & TAM EKRAN & İPUÇLARI
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+        themeToggle.addEventListener('click', () => {
+            const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            themeToggle.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        const notesToggle = document.getElementById('notesToggle');
+        notesToggle.addEventListener('click', () => {
+            const hidden = document.body.classList.toggle('hide-notes');
+            notesToggle.classList.toggle('active-toggle', !hidden);
+        });
+
+        document.getElementById('fullscreenToggle').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        });
+
+        // KONU VE ADIM RENDER
+        function renderAll() {
+            const topic = TOPICS[currentTopic];
+            const step = topic.steps[currentStep];
+
+            // Konu butonları
+            document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === currentTopic);
+            });
+
+            // Hero
+            document.getElementById('topicHero').innerHTML = `
+                <div>
+                    <span class="badge">${topic.badge}</span>
+                    <h1>${topic.title}</h1>
+                    <p>${topic.subtitle}</p>
+                </div>
+                <div class="ek1-chip">${topic.ek1}</div>
+            `;
+
+            // Adım Sekmeleri
+            document.getElementById('stepNav').innerHTML = topic.steps.map((st, idx) => `
+                <button type="button" class="step-tab ${idx === currentStep ? 'active' : ''}" data-step="${idx}">
+                    <span class="step-num">${st.num} · ${st.duration}</span>
+                    <span class="step-name">${st.name}</span>
+                </button>
+            `).join('');
+
+            document.querySelectorAll('.step-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentStep = Number(btn.dataset.step);
+                    currentDemo = 0;
+                    renderAll();
+                });
+            });
+
+            // İçerik gövdesi
+            let bodyHtml = '';
+            if (step.demos) {
+                const activeDemo = step.demos[currentDemo] || step.demos[0];
+                const demoButtons = step.demos.map((d, idx) => `
+                    <button type="button" class="demo-btn ${idx === currentDemo ? 'active' : ''}" data-demo="${idx}">
+                        <i class="fas ${d.icon}"></i> ${d.label}
+                    </button>
+                `).join('');
+
+                let stageContent = '';
+                if (activeDemo.type === 'gallery') {
+                    stageContent = `
+                        <div class="card-box">
+                            <h3><i class="fas fa-gamepad"></i> İzohips Operasyonu – Oyun İçi &amp; Karargâh Paneli Görselleri</h3>
+                            <p>Öğrencilerin Saha Ajanı rolüyle 10 coğrafi görevi çözdüğü ve öğretmenin Firebase üzerinden sınıf ilerleyişini canlı izlediği oyunlaştırılmış öğrenme ortamı. (<a href="https://egitseloyun.vercel.app/" target="_blank" rel="noopener noreferrer" style="color: var(--green); font-weight: 700;">Oyunu Yeni Sekmede Aç</a>)</p>
+                            <div class="demo-gallery">
+                                <img src="../assets/slayt/1oyun_girisi.jpg" alt="Oyun Giriş Ekranı">
+                                <img src="../assets/slayt/2oyun_soru.jpg" alt="Oyun Soru Ekranı">
+                                <img src="../assets/slayt/4ogrenci_takip.jpg" alt="Öğretmen Karargah Takip Paneli">
+                                <img src="../assets/slayt/5soru_duzenle.jpg" alt="Dinamik Soru Editörü">
+                                <img src="../assets/slayt/6degerlendirme.jpg" alt="Değerlendirme Formu">
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    stageContent = `
+                        <div class="demo-frame-wrap">
+                            <iframe src="${activeDemo.url}" title="${activeDemo.label}" allowfullscreen></iframe>
+                        </div>
+                    `;
+                }
+
+                bodyHtml = `
+                    <div class="demo-switcher">
+                        ${demoButtons}
+                        <a class="open-ext" href="${activeDemo.ext}" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-external-link-alt"></i> Detay Sayfasını Aç
+                        </a>
+                    </div>
+                    ${stageContent}
+                `;
+            } else {
+                bodyHtml = step.html;
+            }
+
+            document.getElementById('slidePanel').innerHTML = `
+                <div>
+                    <div class="slide-header">
+                        <h2><i class="fas ${step.icon}" style="color: var(--green);"></i> ${step.num}: ${step.name}</h2>
+                        <span class="duration-tag"><i class="far fa-clock"></i> Önerilen Süre: ${step.duration}</span>
+                    </div>
+                    ${bodyHtml}
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div class="speaker-note">
+                        <i class="fas fa-lightbulb"></i>
+                        <div><strong>Sunum İpucu:</strong> ${step.note}</div>
+                    </div>
+                    <div class="slide-footer">
+                        <button type="button" class="nav-step-btn secondary" id="prevStepBtn" ${currentStep === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-arrow-left"></i> Önceki Adım
+                        </button>
+                        <span style="font-size: 0.85rem; color: var(--muted); font-weight: 600;">
+                            Adım ${currentStep + 1} / ${topic.steps.length} · Klavye: &larr; / &rarr;
+                        </span>
+                        <button type="button" class="nav-step-btn" id="nextStepBtn" ${currentStep === topic.steps.length - 1 ? 'disabled' : ''}>
+                            Sonraki Adım <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll('.demo-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentDemo = Number(btn.dataset.demo);
+                    renderAll();
+                });
+            });
+
+            document.getElementById('prevStepBtn').addEventListener('click', () => {
+                if (currentStep > 0) {
+                    currentStep--;
+                    currentDemo = 0;
+                    renderAll();
+                }
+            });
+
+            document.getElementById('nextStepBtn').addEventListener('click', () => {
+                if (currentStep < topic.steps.length - 1) {
+                    currentStep++;
+                    currentDemo = 0;
+                    renderAll();
+                }
+            });
+        }
+
+        document.querySelectorAll('.topic-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentTopic = Number(btn.dataset.topic);
+                currentStep = 0;
+                currentDemo = 0;
+                renderAll();
+            });
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' && currentStep < TOPICS[currentTopic].steps.length - 1) {
+                currentStep++;
+                currentDemo = 0;
+                renderAll();
+            } else if (e.key === 'ArrowLeft' && currentStep > 0) {
+                currentStep--;
+                currentDemo = 0;
+                renderAll();
+            } else if (['1', '2', '3'].includes(e.key) && !e.ctrlKey && !e.metaKey) {
+                currentTopic = Number(e.key) - 1;
+                currentStep = 0;
+                currentDemo = 0;
+                renderAll();
+            }
+        });
+
+        renderTimer();
+        renderAll();
+    </script>
+</body>
+
+</html>
