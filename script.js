@@ -164,18 +164,41 @@ function initMenu() {
             const isDropdownToggle = link.classList.contains('dropdown-toggle');
 
             if (isDropdownToggle) {
-                e.preventDefault(); // Sayfanın başına gitmesini engelle (Masaüstü ve mobil için)
-                // Sadece mobil görünümde, tıklayınca alt menüyü aç/kapat
-                if (window.innerWidth <= 968) {
-                    const dropdown = link.parentElement;
-                    dropdown.classList.toggle('open');
-                }
+                e.preventDefault(); // Sayfanın başına gitmesini engelle (Masaüstü, tahta ve mobil için)
+                e.stopPropagation();
+                const dropdown = link.parentElement;
+                const isOpen = dropdown.classList.toggle('open');
+                link.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             } else {
-                // Normal bir linke veya alt menüdeki bir linke tıklandıysa mobil menüyü kapat
+                // Normal bir linke veya alt menüdeki bir linke tıklandıysa açık menüleri kapat
+                closeDropdowns();
+                closeMenu();
+            }
+        });
+
+        // Menü dışına dokunulduğunda / tıklandığında veya ESC tuşunda açık dropdown ve mobil menüyü kapat
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#navMenu') && !e.target.closest('.hamburger')) {
+                closeDropdowns();
+                closeMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDropdowns();
                 closeMenu();
             }
         });
     }
+}
+
+function closeDropdowns() {
+    document.querySelectorAll('.dropdown.open').forEach(dd => {
+        dd.classList.remove('open');
+        const toggle = dd.querySelector('.dropdown-toggle');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
 }
 
 function toggleMenu() {

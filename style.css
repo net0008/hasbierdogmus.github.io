@@ -188,7 +188,9 @@ nav {
     border: 1px solid var(--border-color);
 }
 
-.dropdown:hover>.dropdown-menu {
+.dropdown:hover>.dropdown-menu,
+.dropdown.open>.dropdown-menu,
+.dropdown:focus-within>.dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -2928,4 +2930,104 @@ footer>p {
 
 [data-theme="dark"] .formula-box code {
     color: var(--green);
+}
+
+/* =========================================
+   ETKİLEŞİMLİ TAHTA & DOKUNMATİK EKRAN UYUMLULUĞU
+   ========================================= */
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+a,
+button,
+.btn,
+.btn-module,
+.theme-toggle,
+.hamburger,
+.dropdown-menu li a,
+.faq-item summary,
+input,
+textarea,
+select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle,
+.hamburger {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.nav-menu>li>a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dropdown-menu li a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+.btn,
+.btn-module,
+.faq-item summary {
+    min-height: 44px;
+}
+
+.iframe-container iframe,
+.embed-container iframe,
+.pdf-viewer-container iframe {
+    max-width: 100%;
+}
+
+/* Dokunmatik ekranlarda (etkileşimli tahta, tablet, telefon) hover gerektiren overlay butonlarını görünür yap */
+@media (hover: none), (pointer: coarse) {
+    .module-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(30, 60, 114, 0.85) 0%, rgba(30, 60, 114, 0.2) 55%, transparent 100%);
+        align-items: flex-end;
+        padding-bottom: 14px;
+    }
+
+    .module-overlay .btn-module {
+        transform: translateY(0);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-image .overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0, 48, 73, 0.65) 0%, transparent 60%);
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 12px;
+    }
+
+    .card-image .overlay i {
+        font-size: 1.6rem;
+    }
+
+    .tinkercad-overlay {
+        opacity: 1;
+        height: auto;
+        top: auto;
+        bottom: 0;
+        padding: 12px 16px;
+        flex-direction: row;
+        gap: 10px;
+        font-size: 1rem;
+        background: rgba(0, 184, 148, 0.92);
+    }
+
+    .tinkercad-overlay i {
+        font-size: 1.25rem;
+        margin-bottom: 0;
+    }
 }

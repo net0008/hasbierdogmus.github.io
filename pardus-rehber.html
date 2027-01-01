@@ -113,7 +113,8 @@
             border-bottom: 1px solid #eee;
         }
 
-        .back-btn { font-size: 1.5rem; color: #333; cursor: pointer; }
+        .back-btn { font-size: 1.5rem; color: #333; cursor: pointer; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; }
+        .menu-item, .search-input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
         
         .content-body { padding: 25px; line-height: 1.6; }
         .step { margin-bottom: 15px; padding-left: 15px; border-left: 3px solid var(--pardus-blue); }
